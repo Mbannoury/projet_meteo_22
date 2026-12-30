@@ -1,0 +1,261 @@
+{
+  "ville": "Mohammedia",
+  "date_generation": "2026-12-30 14:44:13",
+  "derniere_date_utilisee": "2026-12-30",
+  "source_fichier": "meteo_demo.csv",
+  "source_api_presente": true,
+  "libelles_sources": {
+    "observation": "Observation locale",
+    "persistance": "Estimation locale — Persistance",
+    "moyenne_mobile": "Estimation locale — Moyenne mobile 3j",
+    "api_externe": "Prévision externe — Service météo (API)"
+  },
+  "seuils_alertes": {
+    "temp_max": 35.0,
+    "temp_min": 8.0,
+    "vent_max": 40.0,
+    "precipitation_max": 20.0
+  },
+  "nombre_valeurs_manquantes": 2,
+  "valeurs_manquantes": [
+    {
+      "date": "2026-12-08",
+      "champ": "precipitation_mm"
+    },
+    {
+      "date": "2026-12-14",
+      "champ": "humidite_pct"
+    }
+  ],
+  "nombre_lignes_rejetees_global": 0,
+  "prevision_lendemain": {
+    "date_cible": "2026-12-31",
+    "persistance": {
+      "methode": "Estimation locale — Persistance",
+      "date_cible": "2026-12-31",
+      "valeur": 25.0,
+      "date_reference": "2026-12-30",
+      "n_valides": 1,
+      "veille_manquante": false,
+      "statut": "OK",
+      "message": "Basée sur l'observation du 2026-12-30."
+    },
+    "moyenne_mobile": {
+      "methode": "Estimation locale — Moyenne mobile 3j",
+      "date_cible": "2026-12-31",
+      "valeur": 23.33,
+      "dates_utilisees": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "valeurs_utilisees": [
+        22.0,
+        23.0,
+        25.0
+      ],
+      "n_valides": 3,
+      "n_manquants": 0,
+      "statut": "OK",
+      "message": "Moyenne exacte sur 3 jours consécutifs."
+    },
+    "prevision_api": {
+      "methode": "Prévision externe — Service météo (API)",
+      "date_cible": "2026-12-31",
+      "valeur": null,
+      "statut": "Indisponible"
+    }
+  },
+  "evaluation_7_jours": [
+    {
+      "date": "2026-12-24",
+      "observe_c": 22.0,
+      "persistance_c": 20.0,
+      "persistance_date_ref": "2026-12-23",
+      "persistance_detail": "Basée sur l'observation du 2026-12-23.",
+      "moyenne_mobile_c": 20.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 21.5,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 2.0,
+      "ae_api": 0.5
+    },
+    {
+      "date": "2026-12-25",
+      "observe_c": 21.0,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-24",
+      "persistance_detail": "Basée sur l'observation du 2026-12-24.",
+      "moyenne_mobile_c": 20.33,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 21.8,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 0.67,
+      "ae_api": 0.8
+    },
+    {
+      "date": "2026-12-26",
+      "observe_c": 23.0,
+      "persistance_c": 21.0,
+      "persistance_date_ref": "2026-12-25",
+      "persistance_detail": "Basée sur l'observation du 2026-12-25.",
+      "moyenne_mobile_c": 21.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 22.7,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 2.0,
+      "ae_api": 0.3
+    },
+    {
+      "date": "2026-12-27",
+      "observe_c": 24.0,
+      "persistance_c": 23.0,
+      "persistance_date_ref": "2026-12-26",
+      "persistance_detail": "Basée sur l'observation du 2026-12-26.",
+      "moyenne_mobile_c": 22.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 23.6,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 2.0,
+      "ae_api": 0.4
+    },
+    {
+      "date": "2026-12-28",
+      "observe_c": 22.0,
+      "persistance_c": 24.0,
+      "persistance_date_ref": "2026-12-27",
+      "persistance_detail": "Basée sur l'observation du 2026-12-27.",
+      "moyenne_mobile_c": 22.67,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 22.4,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 0.67,
+      "ae_api": 0.4
+    },
+    {
+      "date": "2026-12-29",
+      "observe_c": 23.0,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-28",
+      "persistance_detail": "Basée sur l'observation du 2026-12-28.",
+      "moyenne_mobile_c": 23.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 22.8,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 0.0,
+      "ae_api": 0.2
+    },
+    {
+      "date": "2026-12-30",
+      "observe_c": 25.0,
+      "persistance_c": 23.0,
+      "persistance_date_ref": "2026-12-29",
+      "persistance_detail": "Basée sur l'observation du 2026-12-29.",
+      "moyenne_mobile_c": 23.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 24.5,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 2.0,
+      "ae_api": 0.5
+    }
+  ],
+  "mae": {
+    "persistance": {
+      "mae": 1.5714,
+      "n": 7,
+      "message": "OK"
+    },
+    "moyenne_mobile_3j": {
+      "mae": 1.3343,
+      "n": 7,
+      "message": "OK"
+    },
+    "api_externe": {
+      "mae": 0.4429,
+      "n": 7,
+      "message": "OK"
+    },
+    "meilleure_methode": "Estimation locale — Moyenne mobile 3j"
+  },
+  "alertes_observations": [
+    {
+      "ville": "Mohammedia",
+      "date": "2026-12-12",
+      "type_alerte": "Vent fort",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Vent",
+      "valeur": 44.0,
+      "unite": "km/h",
+      "seuil": 40.0,
+      "source": "Observation locale",
+      "justification": "Vitesse du vent de 44.00 km/h supérieure au seuil configuré de 40.0 km/h (+4.00 km/h)."
+    },
+    {
+      "ville": "Mohammedia",
+      "date": "2026-12-12",
+      "type_alerte": "Pluie abondante",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Précipitation",
+      "valeur": 24.5,
+      "unite": "mm",
+      "seuil": 20.0,
+      "source": "Observation locale",
+      "justification": "Cumul de précipitations de 24.50 mm supérieur au seuil configuré de 20.0 mm (+4.50 mm)."
+    }
+  ],
+  "alertes_previsions": [],
+  "graphiques": {
+    "temperatures": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_temperatures_mohammedia.png",
+    "evaluation": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_evaluation_mohammedia.png",
+    "indicateurs": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_indicateurs_mohammedia.png"
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "ville": "Casablanca",
+  "date_generation": "2026-12-30 14:44:10",
+  "derniere_date_utilisee": "2026-12-30",
+  "source_fichier": "meteo_demo.csv",
+  "source_api_presente": true,
+  "libelles_sources": {
+    "observation": "Observation locale",
+    "persistance": "Estimation locale — Persistance",
+    "moyenne_mobile": "Estimation locale — Moyenne mobile 3j",
+    "api_externe": "Prévision externe — Service météo (API)"
+  },
+  "seuils_alertes": {
+    "temp_max": 35.0,
+    "temp_min": 8.0,
+    "vent_max": 40.0,
+    "precipitation_max": 20.0
+  },
+  "nombre_valeurs_manquantes": 2,
+  "valeurs_manquantes": [
+    {
+      "date": "2026-12-25",
+      "champ": "humidite_pct"
+    },
+    {
+      "date": "2026-12-27",
+      "champ": "temperature_c"
+    }
+  ],
+  "nombre_lignes_rejetees_global": 0,
+  "prevision_lendemain": {
+    "date_cible": "2026-12-31",
+    "persistance": {
+      "methode": "Estimation locale — Persistance",
+      "date_cible": "2026-12-31",
+      "valeur": 21.8,
+      "date_reference": "2026-12-30",
+      "n_valides": 1,
+      "veille_manquante": false,
+      "statut": "OK",
+      "message": "Basée sur l'observation du 2026-12-30."
+    },
+    "moyenne_mobile": {
+      "methode": "Estimation locale — Moyenne mobile 3j",
+      "date_cible": "2026-12-31",
+      "valeur": 21.07,
+      "dates_utilisees": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "valeurs_utilisees": [
+        21.0,
+        20.4,
+        21.8
+      ],
+      "n_valides": 3,
+      "n_manquants": 0,
+      "statut": "OK",
+      "message": "Moyenne exacte sur 3 jours consécutifs."
+    },
+    "prevision_api": {
+      "methode": "Prévision externe — Service météo (API)",
+      "date_cible": "2026-12-31",
+      "valeur": null,
+      "statut": "Indisponible"
+    }
+  },
+  "evaluation_7_jours": [
+    {
+      "date": "2026-12-24",
+      "observe_c": 20.5,
+      "persistance_c": 18.9,
+      "persistance_date_ref": "2026-12-23",
+      "persistance_detail": "Basée sur l'observation du 2026-12-23.",
+      "moyenne_mobile_c": 19.7,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 20.2,
+      "ae_persistance": 1.6,
+      "ae_moyenne_mobile": 0.8,
+      "ae_api": 0.3
+    },
+    {
+      "date": "2026-12-25",
+      "observe_c": 21.2,
+      "persistance_c": 20.5,
+      "persistance_date_ref": "2026-12-24",
+      "persistance_detail": "Basée sur l'observation du 2026-12-24.",
+      "moyenne_mobile_c": 19.6,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 21.0,
+      "ae_persistance": 0.7,
+      "ae_moyenne_mobile": 1.6,
+      "ae_api": 0.2
+    },
+    {
+      "date": "2026-12-26",
+      "observe_c": 22.0,
+      "persistance_c": 21.2,
+      "persistance_date_ref": "2026-12-25",
+      "persistance_detail": "Basée sur l'observation du 2026-12-25.",
+      "moyenne_mobile_c": 20.2,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 21.8,
+      "ae_persistance": 0.8,
+      "ae_moyenne_mobile": 1.8,
+      "ae_api": 0.2
+    },
+    {
+      "date": "2026-12-27",
+      "observe_c": null,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-26",
+      "persistance_detail": "Basée sur l'observation du 2026-12-26.",
+      "moyenne_mobile_c": 21.23,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 22.2,
+      "ae_persistance": null,
+      "ae_moyenne_mobile": null,
+      "ae_api": null
+    },
+    {
+      "date": "2026-12-28",
+      "observe_c": 21.0,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-26",
+      "persistance_detail": "Observation du 2026-12-27 manquante ; persistance appuyée sur le dernier jour valide (2026-12-26).",
+      "moyenne_mobile_c": 21.6,
+      "mm_n_valides": 2,
+      "mm_n_manquants": 1,
+      "mm_dates_utilisees": [
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "mm_detail": "Moyenne calculée sur 2 jour(s) valide(s) (1 valeur(s) manquante(s) ignorée(s), jamais mise(s) à 0).",
+      "prevision_api_c": 21.2,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 0.6,
+      "ae_api": 0.2
+    },
+    {
+      "date": "2026-12-29",
+      "observe_c": 20.4,
+      "persistance_c": 21.0,
+      "persistance_date_ref": "2026-12-28",
+      "persistance_detail": "Basée sur l'observation du 2026-12-28.",
+      "moyenne_mobile_c": 21.5,
+      "mm_n_valides": 2,
+      "mm_n_manquants": 1,
+      "mm_dates_utilisees": [
+        "2026-12-26",
+        "2026-12-28"
+      ],
+      "mm_detail": "Moyenne calculée sur 2 jour(s) valide(s) (1 valeur(s) manquante(s) ignorée(s), jamais mise(s) à 0).",
+      "prevision_api_c": 20.8,
+      "ae_persistance": 0.6,
+      "ae_moyenne_mobile": 1.1,
+      "ae_api": 0.4
+    },
+    {
+      "date": "2026-12-30",
+      "observe_c": 21.8,
+      "persistance_c": 20.4,
+      "persistance_date_ref": "2026-12-29",
+      "persistance_detail": "Basée sur l'observation du 2026-12-29.",
+      "moyenne_mobile_c": 20.7,
+      "mm_n_valides": 2,
+      "mm_n_manquants": 1,
+      "mm_dates_utilisees": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "mm_detail": "Moyenne calculée sur 2 jour(s) valide(s) (1 valeur(s) manquante(s) ignorée(s), jamais mise(s) à 0).",
+      "prevision_api_c": 21.5,
+      "ae_persistance": 1.4,
+      "ae_moyenne_mobile": 1.1,
+      "ae_api": 0.3
+    }
+  ],
+  "mae": {
+    "persistance": {
+      "mae": 1.0167,
+      "n": 6,
+      "message": "OK"
+    },
+    "moyenne_mobile_3j": {
+      "mae": 1.1667,
+      "n": 6,
+      "message": "OK"
+    },
+    "api_externe": {
+      "mae": 0.2667,
+      "n": 6,
+      "message": "OK"
+    },
+    "meilleure_methode": "Estimation locale — Persistance"
+  },
+  "alertes_observations": [
+    {
+      "ville": "Casablanca",
+      "date": "2026-12-05",
+      "type_alerte": "Vent fort",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Vent",
+      "valeur": 45.99,
+      "unite": "km/h",
+      "seuil": 40.0,
+      "source": "Observation locale",
+      "justification": "Vitesse du vent de 45.99 km/h supérieure au seuil configuré de 40.0 km/h (+5.99 km/h)."
+    },
+    {
+      "ville": "Casablanca",
+      "date": "2026-12-05",
+      "type_alerte": "Pluie abondante",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Précipitation",
+      "valeur": 23.0,
+      "unite": "mm",
+      "seuil": 20.0,
+      "source": "Observation locale",
+      "justification": "Cumul de précipitations de 23.00 mm supérieur au seuil configuré de 20.0 mm (+3.00 mm)."
+    },
+    {
+      "ville": "Casablanca",
+      "date": "2026-12-12",
+      "type_alerte": "Vent fort",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Vent",
+      "valeur": 48.0,
+      "unite": "km/h",
+      "seuil": 40.0,
+      "source": "Observation locale",
+      "justification": "Vitesse du vent de 48.00 km/h supérieure au seuil configuré de 40.0 km/h (+8.00 km/h)."
+    },
+    {
+      "ville": "Casablanca",
+      "date": "2026-12-12",
+      "type_alerte": "Pluie abondante",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Précipitation",
+      "valeur": 28.0,
+      "unite": "mm",
+      "seuil": 20.0,
+      "source": "Observation locale",
+      "justification": "Cumul de précipitations de 28.00 mm supérieur au seuil configuré de 20.0 mm (+8.00 mm)."
+    },
+    {
+      "ville": "Casablanca",
+      "date": "2026-12-13",
+      "type_alerte": "Vent fort",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Vent",
+      "valeur": 42.0,
+      "unite": "km/h",
+      "seuil": 40.0,
+      "source": "Observation locale",
+      "justification": "Vitesse du vent de 42.00 km/h supérieure au seuil configuré de 40.0 km/h (+2.00 km/h)."
+    },
+    {
+      "ville": "Casablanca",
+      "date": "2026-12-23",
+      "type_alerte": "Vent fort",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Vent",
+      "valeur": 41.01,
+      "unite": "km/h",
+      "seuil": 40.0,
+      "source": "Observation locale",
+      "justification": "Vitesse du vent de 41.01 km/h supérieure au seuil configuré de 40.0 km/h (+1.01 km/h)."
+    }
+  ],
+  "alertes_previsions": [],
+  "graphiques": {
+    "temperatures": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_temperatures_casablanca.png",
+    "evaluation": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_evaluation_casablanca.png",
+    "indicateurs": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_indicateurs_casablanca.png"
+  }
+}

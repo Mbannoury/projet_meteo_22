@@ -1,0 +1,5 @@
+=== JOURNAL DES LIGNES REJETÉES ===
+Date de génération : 2026-12-30 14:44:13
+Nombre total de lignes rejetées : 0
+
+Aucune ligne rejetée lors de la validation.

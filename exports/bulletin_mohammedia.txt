@@ -1,0 +1,56 @@
+==========================================================================
+BULLETIN MÉTÉOROLOGIQUE PERSONNALISÉ — MOHAMMEDIA
+==========================================================================
+Ville                     : Mohammedia
+Date de génération        : 2026-12-30 14:44:13
+Dernière donnée utilisée  : 2026-12-30
+Source des données        : Observation locale (fichier : meteo_demo.csv) + Prévision externe — Service météo (API)
+Seuils d'alerte actifs    : Chaleur forte > 35.0 °C | Froid < 8.0 °C | Vent fort > 40.0 km/h | Pluie abondante > 20.0 mm
+
+1. SYNTHÈSE DE QUALITÉ DES DONNÉES
+--------------------------------------------------------------------------
+Valeurs manquantes pour Mohammedia : 2
+  - 2026-12-08 : champ 'precipitation_mm' (conservé à None, jamais 0)
+  - 2026-12-14 : champ 'humidite_pct' (conservé à None, jamais 0)
+Lignes rejetées (global import) : 0
+  - Aucune ligne rejetée.
+
+2. PRÉVISIONS POUR LA JOURNÉE SUIVANTE
+--------------------------------------------------------------------------
+Date cible : 2026-12-31
+  • Estimation locale — Persistance : 25.00 °C [OK] — Basée sur l'observation du 2026-12-30.
+  • Estimation locale — Moyenne mobile 3j : 23.33 °C [OK] — Moyenne exacte sur 3 jours consécutifs.
+  • Prévision externe — Service météo (API) : N/D [Indisponible]
+
+3. ÉVALUATION ANTI-FUITE SUR LES 7 DERNIERS JOURS DISPONIBLES
+--------------------------------------------------------------------------
+Statut : Évaluation anti-fuite réalisée sur 7 jour(s).
+
+Date          Obs (°C)  Persist.     MM 3j  API ext.   |Err P|  |Err MM|
+--------------------------------------------------------------------------
+2026-12-24       22.00     20.00     20.00     21.50      2.00      2.00
+2026-12-25       21.00     22.00     20.33     21.80      1.00      0.67
+2026-12-26       23.00     21.00     21.00     22.70      2.00      2.00
+2026-12-27       24.00     23.00     22.00     23.60      1.00      2.00
+2026-12-28       22.00     24.00     22.67     22.40      2.00      0.67
+2026-12-29       23.00     22.00     23.00     22.80      1.00      0.00
+2026-12-30       25.00     23.00     23.00     24.50      2.00      2.00
+--------------------------------------------------------------------------
+MAE — Estimation locale — Persistance : 1.57 °C (n = 7) — OK
+MAE — Estimation locale — Moyenne mobile 3j : 1.33 °C (n = 7) — OK
+MAE — Prévision externe — Service météo (API) : 0.44 °C (n = 7) — OK
+Meilleure méthode locale : Estimation locale — Moyenne mobile 3j
+
+4. ALERTES MÉTÉOROLOGIQUES DÉCLENCHÉES
+--------------------------------------------------------------------------
+  [MODÉRÉE] 2026-12-12 — Vent fort (Observation locale)
+      Justification : Vitesse du vent de 44.00 km/h supérieure au seuil configuré de 40.0 km/h (+4.00 km/h).
+  [MODÉRÉE] 2026-12-12 — Pluie abondante (Observation locale)
+      Justification : Cumul de précipitations de 24.50 mm supérieur au seuil configuré de 20.0 mm (+4.50 mm).
+
+5. GRAPHIQUES GÉNÉRÉS
+--------------------------------------------------------------------------
+  - temperatures : graphique_temperatures_mohammedia.png
+  - evaluation : graphique_evaluation_mohammedia.png
+  - indicateurs : graphique_indicateurs_mohammedia.png
+==========================================================================

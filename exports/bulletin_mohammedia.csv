@@ -1,0 +1,9 @@
+ville,date,type_ligne,source_observation,observe_c,persistance_locale_c,moyenne_mobile_3j_locale_c,prevision_api_externe_c,ae_persistance_c,ae_moyenne_mobile_c,ae_api_c,n_valides_mm3
+Mohammedia,2026-12-24,evaluation_7j,Observation locale,22.0,20.0,20.0,21.5,2.0,2.0,0.5,3
+Mohammedia,2026-12-25,evaluation_7j,Observation locale,21.0,22.0,20.33,21.8,1.0,0.67,0.8,3
+Mohammedia,2026-12-26,evaluation_7j,Observation locale,23.0,21.0,21.0,22.7,2.0,2.0,0.3,3
+Mohammedia,2026-12-27,evaluation_7j,Observation locale,24.0,23.0,22.0,23.6,1.0,2.0,0.4,3
+Mohammedia,2026-12-28,evaluation_7j,Observation locale,22.0,24.0,22.67,22.4,2.0,0.67,0.4,3
+Mohammedia,2026-12-29,evaluation_7j,Observation locale,23.0,22.0,23.0,22.8,1.0,0.0,0.2,3
+Mohammedia,2026-12-30,evaluation_7j,Observation locale,25.0,23.0,23.0,24.5,2.0,2.0,0.5,3
+Mohammedia,2026-12-31,prevision_lendemain,Estimation locale / API externe,,25.0,23.33,,,,,3

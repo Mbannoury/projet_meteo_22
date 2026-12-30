@@ -1,0 +1,9 @@
+ville,date,type_ligne,source_observation,observe_c,persistance_locale_c,moyenne_mobile_3j_locale_c,prevision_api_externe_c,ae_persistance_c,ae_moyenne_mobile_c,ae_api_c,n_valides_mm3
+Marrakech,2026-12-24,evaluation_7j,Observation locale,17.5,15.0,16.5,17.2,2.5,1.0,0.3,3
+Marrakech,2026-12-25,evaluation_7j,Observation locale,19.0,17.5,16.33,18.8,1.5,2.67,0.2,3
+Marrakech,2026-12-26,evaluation_7j,Observation locale,21.5,19.0,17.17,21.1,2.5,4.33,0.4,3
+Marrakech,2026-12-27,evaluation_7j,Observation locale,23.0,21.5,19.33,22.7,1.5,3.67,0.3,3
+Marrakech,2026-12-28,evaluation_7j,Observation locale,22.0,23.0,21.17,22.3,1.0,0.83,0.3,3
+Marrakech,2026-12-29,evaluation_7j,Observation locale,20.5,22.0,22.17,20.9,1.5,1.67,0.4,3
+Marrakech,2026-12-30,evaluation_7j,Observation locale,24.0,20.5,21.83,23.6,3.5,2.17,0.4,3
+Marrakech,2026-12-31,prevision_lendemain,Estimation locale / API externe,,24.0,22.17,,,,,3

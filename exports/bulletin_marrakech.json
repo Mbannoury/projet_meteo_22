@@ -1,0 +1,273 @@
+{
+  "ville": "Marrakech",
+  "date_generation": "2026-12-30 14:44:12",
+  "derniere_date_utilisee": "2026-12-30",
+  "source_fichier": "meteo_demo.csv",
+  "source_api_presente": true,
+  "libelles_sources": {
+    "observation": "Observation locale",
+    "persistance": "Estimation locale — Persistance",
+    "moyenne_mobile": "Estimation locale — Moyenne mobile 3j",
+    "api_externe": "Prévision externe — Service météo (API)"
+  },
+  "seuils_alertes": {
+    "temp_max": 35.0,
+    "temp_min": 8.0,
+    "vent_max": 40.0,
+    "precipitation_max": 20.0
+  },
+  "nombre_valeurs_manquantes": 2,
+  "valeurs_manquantes": [
+    {
+      "date": "2026-12-11",
+      "champ": "vent_kmh"
+    },
+    {
+      "date": "2026-12-27",
+      "champ": "precipitation_mm"
+    }
+  ],
+  "nombre_lignes_rejetees_global": 0,
+  "prevision_lendemain": {
+    "date_cible": "2026-12-31",
+    "persistance": {
+      "methode": "Estimation locale — Persistance",
+      "date_cible": "2026-12-31",
+      "valeur": 24.0,
+      "date_reference": "2026-12-30",
+      "n_valides": 1,
+      "veille_manquante": false,
+      "statut": "OK",
+      "message": "Basée sur l'observation du 2026-12-30."
+    },
+    "moyenne_mobile": {
+      "methode": "Estimation locale — Moyenne mobile 3j",
+      "date_cible": "2026-12-31",
+      "valeur": 22.17,
+      "dates_utilisees": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "valeurs_utilisees": [
+        22.0,
+        20.5,
+        24.0
+      ],
+      "n_valides": 3,
+      "n_manquants": 0,
+      "statut": "OK",
+      "message": "Moyenne exacte sur 3 jours consécutifs."
+    },
+    "prevision_api": {
+      "methode": "Prévision externe — Service météo (API)",
+      "date_cible": "2026-12-31",
+      "valeur": null,
+      "statut": "Indisponible"
+    }
+  },
+  "evaluation_7_jours": [
+    {
+      "date": "2026-12-24",
+      "observe_c": 17.5,
+      "persistance_c": 15.0,
+      "persistance_date_ref": "2026-12-23",
+      "persistance_detail": "Basée sur l'observation du 2026-12-23.",
+      "moyenne_mobile_c": 16.5,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 17.2,
+      "ae_persistance": 2.5,
+      "ae_moyenne_mobile": 1.0,
+      "ae_api": 0.3
+    },
+    {
+      "date": "2026-12-25",
+      "observe_c": 19.0,
+      "persistance_c": 17.5,
+      "persistance_date_ref": "2026-12-24",
+      "persistance_detail": "Basée sur l'observation du 2026-12-24.",
+      "moyenne_mobile_c": 16.33,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 18.8,
+      "ae_persistance": 1.5,
+      "ae_moyenne_mobile": 2.67,
+      "ae_api": 0.2
+    },
+    {
+      "date": "2026-12-26",
+      "observe_c": 21.5,
+      "persistance_c": 19.0,
+      "persistance_date_ref": "2026-12-25",
+      "persistance_detail": "Basée sur l'observation du 2026-12-25.",
+      "moyenne_mobile_c": 17.17,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 21.1,
+      "ae_persistance": 2.5,
+      "ae_moyenne_mobile": 4.33,
+      "ae_api": 0.4
+    },
+    {
+      "date": "2026-12-27",
+      "observe_c": 23.0,
+      "persistance_c": 21.5,
+      "persistance_date_ref": "2026-12-26",
+      "persistance_detail": "Basée sur l'observation du 2026-12-26.",
+      "moyenne_mobile_c": 19.33,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 22.7,
+      "ae_persistance": 1.5,
+      "ae_moyenne_mobile": 3.67,
+      "ae_api": 0.3
+    },
+    {
+      "date": "2026-12-28",
+      "observe_c": 22.0,
+      "persistance_c": 23.0,
+      "persistance_date_ref": "2026-12-27",
+      "persistance_detail": "Basée sur l'observation du 2026-12-27.",
+      "moyenne_mobile_c": 21.17,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 22.3,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 0.83,
+      "ae_api": 0.3
+    },
+    {
+      "date": "2026-12-29",
+      "observe_c": 20.5,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-28",
+      "persistance_detail": "Basée sur l'observation du 2026-12-28.",
+      "moyenne_mobile_c": 22.17,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 20.9,
+      "ae_persistance": 1.5,
+      "ae_moyenne_mobile": 1.67,
+      "ae_api": 0.4
+    },
+    {
+      "date": "2026-12-30",
+      "observe_c": 24.0,
+      "persistance_c": 20.5,
+      "persistance_date_ref": "2026-12-29",
+      "persistance_detail": "Basée sur l'observation du 2026-12-29.",
+      "moyenne_mobile_c": 21.83,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "mm_detail": "Moyenne exacte sur 3 jours consécutifs.",
+      "prevision_api_c": 23.6,
+      "ae_persistance": 3.5,
+      "ae_moyenne_mobile": 2.17,
+      "ae_api": 0.4
+    }
+  ],
+  "mae": {
+    "persistance": {
+      "mae": 2.0,
+      "n": 7,
+      "message": "OK"
+    },
+    "moyenne_mobile_3j": {
+      "mae": 2.3343,
+      "n": 7,
+      "message": "OK"
+    },
+    "api_externe": {
+      "mae": 0.3286,
+      "n": 7,
+      "message": "OK"
+    },
+    "meilleure_methode": "Estimation locale — Persistance"
+  },
+  "alertes_observations": [
+    {
+      "ville": "Marrakech",
+      "date": "2026-12-07",
+      "type_alerte": "Froid",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Température",
+      "valeur": 7.2,
+      "unite": "°C",
+      "seuil": 8.0,
+      "source": "Observation locale",
+      "justification": "Température observée de 7.20 °C inférieure au seuil configuré de 8.0 °C (-0.80 °C)."
+    },
+    {
+      "ville": "Marrakech",
+      "date": "2026-12-14",
+      "type_alerte": "Chaleur forte",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Température",
+      "valeur": 36.2,
+      "unite": "°C",
+      "seuil": 35.0,
+      "source": "Observation locale",
+      "justification": "Température observée de 36.20 °C supérieure au seuil configuré de 35.0 °C (+1.20 °C)."
+    },
+    {
+      "ville": "Marrakech",
+      "date": "2026-12-15",
+      "type_alerte": "Chaleur forte",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Température",
+      "valeur": 37.5,
+      "unite": "°C",
+      "seuil": 35.0,
+      "source": "Observation locale",
+      "justification": "Température observée de 37.50 °C supérieure au seuil configuré de 35.0 °C (+2.50 °C)."
+    }
+  ],
+  "alertes_previsions": [],
+  "graphiques": {
+    "temperatures": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_temperatures_marrakech.png",
+    "evaluation": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_evaluation_marrakech.png",
+    "indicateurs": "/home/mounaim/.gemini/antigravity/scratch/projet_meteo_22/exports/graphique_indicateurs_marrakech.png"
+  }
+}

@@ -1,0 +1,40 @@
+De      : projet.meteo22@enset-media.ac.ma
+À       : equipe.meteo@enset-media.ac.ma
+Date    : 2026-12-30 14:44:12
+Objet   : Bulletin météo personnalisé — Marrakech (dernière donnée : 2026-12-30)
+
+Bonjour,
+
+Veuillez trouver ci-dessous la synthèse du bulletin météorologique personnalisé pour Marrakech.
+
+- Dernière observation utilisée : 2026-12-30
+- Source principale             : Observation locale (meteo_demo.csv)
+- Valeurs manquantes (ville)    : 2
+- Lignes rejetées (import)      : 0
+
+Prévisions locales pour le 2026-12-31 :
+  • Estimation locale — Persistance : 24.00 °C
+  • Estimation locale — Moyenne mobile 3j : 22.17 °C
+  • Prévision externe — Service météo (API) : N/D
+
+Évaluation sur les 7 derniers jours (MAE) :
+  • Persistance      : 2.00 °C (n = 7)
+  • Moyenne mobile 3j: 2.33 °C (n = 7)
+  • Meilleure méthode: Estimation locale — Persistance
+
+Alertes actives (3) :
+  - [MODÉRÉE] 2026-12-07 — Froid : Température observée de 7.20 °C inférieure au seuil configuré de 8.0 °C (-0.80 °C).
+  - [MODÉRÉE] 2026-12-14 — Chaleur forte : Température observée de 36.20 °C supérieure au seuil configuré de 35.0 °C (+1.20 °C).
+  - [MODÉRÉE] 2026-12-15 — Chaleur forte : Température observée de 37.50 °C supérieure au seuil configuré de 35.0 °C (+2.50 °C).
+
+Pièces jointes suggérées :
+  - bulletin_marrakech.txt / bulletin_marrakech.md
+  - bulletin_marrakech.csv / bulletin_marrakech.json
+  - journal_rejets.csv
+  - graphique_temperatures_marrakech.png
+  - graphique_evaluation_marrakech.png
+  - graphique_indicateurs_marrakech.png
+
+Cordialement,
+Équipe Projet #22 — ENSET Mohammedia
+(Module : Compétences Numériques et Informatique)

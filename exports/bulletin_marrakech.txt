@@ -1,0 +1,58 @@
+==========================================================================
+BULLETIN MÉTÉOROLOGIQUE PERSONNALISÉ — MARRAKECH
+==========================================================================
+Ville                     : Marrakech
+Date de génération        : 2026-12-30 14:44:12
+Dernière donnée utilisée  : 2026-12-30
+Source des données        : Observation locale (fichier : meteo_demo.csv) + Prévision externe — Service météo (API)
+Seuils d'alerte actifs    : Chaleur forte > 35.0 °C | Froid < 8.0 °C | Vent fort > 40.0 km/h | Pluie abondante > 20.0 mm
+
+1. SYNTHÈSE DE QUALITÉ DES DONNÉES
+--------------------------------------------------------------------------
+Valeurs manquantes pour Marrakech : 2
+  - 2026-12-11 : champ 'vent_kmh' (conservé à None, jamais 0)
+  - 2026-12-27 : champ 'precipitation_mm' (conservé à None, jamais 0)
+Lignes rejetées (global import) : 0
+  - Aucune ligne rejetée.
+
+2. PRÉVISIONS POUR LA JOURNÉE SUIVANTE
+--------------------------------------------------------------------------
+Date cible : 2026-12-31
+  • Estimation locale — Persistance : 24.00 °C [OK] — Basée sur l'observation du 2026-12-30.
+  • Estimation locale — Moyenne mobile 3j : 22.17 °C [OK] — Moyenne exacte sur 3 jours consécutifs.
+  • Prévision externe — Service météo (API) : N/D [Indisponible]
+
+3. ÉVALUATION ANTI-FUITE SUR LES 7 DERNIERS JOURS DISPONIBLES
+--------------------------------------------------------------------------
+Statut : Évaluation anti-fuite réalisée sur 7 jour(s).
+
+Date          Obs (°C)  Persist.     MM 3j  API ext.   |Err P|  |Err MM|
+--------------------------------------------------------------------------
+2026-12-24       17.50     15.00     16.50     17.20      2.50      1.00
+2026-12-25       19.00     17.50     16.33     18.80      1.50      2.67
+2026-12-26       21.50     19.00     17.17     21.10      2.50      4.33
+2026-12-27       23.00     21.50     19.33     22.70      1.50      3.67
+2026-12-28       22.00     23.00     21.17     22.30      1.00      0.83
+2026-12-29       20.50     22.00     22.17     20.90      1.50      1.67
+2026-12-30       24.00     20.50     21.83     23.60      3.50      2.17
+--------------------------------------------------------------------------
+MAE — Estimation locale — Persistance : 2.00 °C (n = 7) — OK
+MAE — Estimation locale — Moyenne mobile 3j : 2.33 °C (n = 7) — OK
+MAE — Prévision externe — Service météo (API) : 0.33 °C (n = 7) — OK
+Meilleure méthode locale : Estimation locale — Persistance
+
+4. ALERTES MÉTÉOROLOGIQUES DÉCLENCHÉES
+--------------------------------------------------------------------------
+  [MODÉRÉE] 2026-12-07 — Froid (Observation locale)
+      Justification : Température observée de 7.20 °C inférieure au seuil configuré de 8.0 °C (-0.80 °C).
+  [MODÉRÉE] 2026-12-14 — Chaleur forte (Observation locale)
+      Justification : Température observée de 36.20 °C supérieure au seuil configuré de 35.0 °C (+1.20 °C).
+  [MODÉRÉE] 2026-12-15 — Chaleur forte (Observation locale)
+      Justification : Température observée de 37.50 °C supérieure au seuil configuré de 35.0 °C (+2.50 °C).
+
+5. GRAPHIQUES GÉNÉRÉS
+--------------------------------------------------------------------------
+  - temperatures : graphique_temperatures_marrakech.png
+  - evaluation : graphique_evaluation_marrakech.png
+  - indicateurs : graphique_indicateurs_marrakech.png
+==========================================================================

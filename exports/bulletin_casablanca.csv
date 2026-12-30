@@ -1,0 +1,9 @@
+ville,date,type_ligne,source_observation,observe_c,persistance_locale_c,moyenne_mobile_3j_locale_c,prevision_api_externe_c,ae_persistance_c,ae_moyenne_mobile_c,ae_api_c,n_valides_mm3
+Casablanca,2026-12-24,evaluation_7j,Observation locale,20.5,18.9,19.7,20.2,1.6,0.8,0.3,3
+Casablanca,2026-12-25,evaluation_7j,Observation locale,21.2,20.5,19.6,21.0,0.7,1.6,0.2,3
+Casablanca,2026-12-26,evaluation_7j,Observation locale,22.0,21.2,20.2,21.8,0.8,1.8,0.2,3
+Casablanca,2026-12-27,evaluation_7j,Observation locale,,22.0,21.23,22.2,,,,3
+Casablanca,2026-12-28,evaluation_7j,Observation locale,21.0,22.0,21.6,21.2,1.0,0.6,0.2,2
+Casablanca,2026-12-29,evaluation_7j,Observation locale,20.4,21.0,21.5,20.8,0.6,1.1,0.4,2
+Casablanca,2026-12-30,evaluation_7j,Observation locale,21.8,20.4,20.7,21.5,1.4,1.1,0.3,2
+Casablanca,2026-12-31,prevision_lendemain,Estimation locale / API externe,,21.8,21.07,,,,,3
