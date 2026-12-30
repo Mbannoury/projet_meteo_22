@@ -574,3 +574,47 @@ def exporter_bulletin_ville(
         "journal_rejets_csv": journaux["csv"],
         "journal_rejets_txt": journaux["txt"],
     }
+
+
+def construire_csv_donnees_normalisees(observations):
+    """
+    Génère en mémoire le CSV UTF-8 des observations validées et normalisées
+    (unités canoniques : °C, km/h, mm, %). Les valeurs manquantes restent vides.
+    """
+    import io
+
+    tampon = io.StringIO()
+    ecrivain = csv.writer(tampon)
+    ecrivain.writerow(
+        [
+            "ville",
+            "date",
+            "temperature_c",
+            "vent_kmh",
+            "precipitation_mm",
+            "humidite_pct",
+            "source",
+            "prevision_api_temp_c",
+            "unite_temp_origine",
+            "unite_vent_origine",
+            "unite_precip_origine",
+        ]
+    )
+    for obs in sorted(observations or [], key=lambda item: (item.get("ville", ""), item.get("date", ""))):
+        unites = obs.get("unites_origine", {})
+        ecrivain.writerow(
+            [
+                obs.get("ville", ""),
+                obs.get("date", ""),
+                "" if obs.get("temperature_c") is None else obs["temperature_c"],
+                "" if obs.get("vent_kmh") is None else obs["vent_kmh"],
+                "" if obs.get("precipitation_mm") is None else obs["precipitation_mm"],
+                "" if obs.get("humidite_pct") is None else obs["humidite_pct"],
+                obs.get("source", ""),
+                "" if obs.get("prevision_api_temp_c") is None else obs["prevision_api_temp_c"],
+                unites.get("temperature", ""),
+                unites.get("vent", ""),
+                unites.get("precipitation", ""),
+            ]
+        )
+    return tampon.getvalue().encode("utf-8")

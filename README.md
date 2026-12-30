@@ -20,8 +20,9 @@ Une extension optionnelle permet d'interroger **Open-Meteo** (sans clé API) ave
 Saisie (io_loader.py)
    → Validation & Normalisation (validation.py)
       → Calculs de prévision, MAE & alertes (forecasting.py, alerts.py)
-         → Affichage CLI & Graphiques PNG (main.py, visualization.py)
-            → Sauvegarde bulletins, logs & brouillon e-mail (export.py)
+         → Orchestration backend unifiée (services.py)
+            → Interfaces Web (app.py + ui/*) & CLI (main.py) + Graphiques PNG (visualization.py)
+               → Sauvegarde bulletins, CSV normalisé, logs, e-mail & ZIP (export.py)
 ```
 
 ---
@@ -36,10 +37,17 @@ projet_meteo_22/
 ├── forecasting.py          # Persistance, moyenne mobile 3j, évaluation anti-fuite 7j, MAE
 ├── alerts.py               # Détection d'alertes configurables (chaleur, froid, vent, pluie)
 ├── visualization.py        # 3 graphiques Matplotlib (PNG) avec titres, axes, légendes et unités
-├── export.py               # Export TXT, MD, CSV, JSON, journal des rejets, brouillon e-mail
-├── main.py                 # Menu CLI interactif en français (+ mode --demo)
-├── app.py                  # Interface web Streamlit complète (5 onglets, import CSV/JSON)
-├── web_ui.py               # Composants visuels HTML/CSS, graphiques interactifs Altair et ZIP
+├── export.py               # Export TXT, MD, CSV, JSON, CSV normalisé, logs, brouillon e-mail
+├── services.py             # Couche backend unifiée (Python pur) partagée CLI + Web
+├── ui/                     # Package interface web modulaire (Streamlit + Altair)
+│   ├── __init__.py         # Exports propres du package ui
+│   ├── styles.py           # Feuille de style CSS moderne et responsive
+│   ├── components.py       # Composants HTML sécurisés (hero, KPI, climat, prévisions, pipeline)
+│   ├── charts.py           # Graphiques interactifs Altair (isolés du backend)
+│   └── views.py            # Vues claires des 5 onglets de l'application
+├── main.py                 # Menu CLI interactif en français (+ --demo, --ville, --zip)
+├── app.py                  # Contrôleur Streamlit allégé orchestrant services.py + ui/*
+├── web_ui.py               # Façade mince de rétro-compatibilité (ré-exporte ui/* et services.py)
 ├── .streamlit/
 │   └── config.toml         # Configuration du thème et du serveur Streamlit
 ├── .gitignore              # Fichiers temporaires exclus de Git
@@ -51,7 +59,7 @@ projet_meteo_22/
 │   └── meteo_anomalies.csv # Jeu de test dédié aux erreurs, doublons et unités inconnues
 ├── exports/                # Graphiques PNG, bulletins, journal des rejets, brouillons e-mail
 ├── tests/
-│   ├── test_meteo.py       # Suite automatisée (12 cas : 4 normaux, 4 limites, 4 erreurs)
+│   ├── test_meteo.py       # Suite automatisée (18 cas : 4 normaux, 4 limites, 4 erreurs, 6 services)
 │   └── verification_manuelle.md # Vérification pas à pas à la main vs Python
 ├── README.md               # Guide d'utilisation et architecture
 ├── RESULTATS_ET_LIMITES.md # Méthodologie, formules, résultats, limites, local vs API
@@ -94,9 +102,10 @@ Options proposées dans le menu :
 7. Lancer la démonstration complète sur toutes les villes
 8. Quitter
 
-### Mode démonstration directe (génère tous les exports des 3 villes)
+### Mode démonstration directe (exports + option ville / archive ZIP)
 ```bash
 python3 main.py --demo
+python3 main.py --demo --ville Mohammedia --zip
 ```
 
 ### Charger un fichier spécifique (ex. JSON ou fichier d'anomalies)
@@ -107,7 +116,7 @@ python3 main.py --fichier data/meteo_anomalies.csv
 
 ### Mode interface web (Streamlit — local ou hébergé en ligne)
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 Voir le guide complet d'hébergement gratuit via GitHub dans `DEPLOIEMENT_STREAMLIT.md`.
 

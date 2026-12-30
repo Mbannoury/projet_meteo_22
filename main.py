@@ -4,21 +4,20 @@ Point d'entrée CLI interactif — Projet #22 ENSET Mohammedia.
 « Outil de Prévision Météorologique Personnalisée avec Visualisation et Exportation »
 Module : Compétences Numériques et Informatique.
 
+Réutilise la couche backend unifiée `services.py` (identique à l'interface web `app.py`).
+
 Utilisation :
     python3 main.py                           # Menu interactif complet
     python3 main.py --demo                    # Exécution démo sur les 3 villes
+    python3 main.py --demo --ville Mohammedia # Exécution ciblée sur une ville
+    python3 main.py --demo --zip              # Ajoute une archive ZIP dans exports/
     python3 main.py --fichier data/xxx.csv    # Charge un fichier précis
 """
 
 import argparse
 from pathlib import Path
 
-from alerts import (
-    copier_seuils_defaut,
-    detecter_alertes,
-    detecter_alertes_prevision,
-    formater_seuils,
-)
+from alerts import copier_seuils_defaut, formater_seuils
 from config import (
     EXPORTS_DIR,
     FICHIER_ANOMALIES_CSV,
@@ -28,32 +27,30 @@ from config import (
     LABEL_PERSISTANCE,
     LABEL_PREVISION_API,
     NB_JOURS_EVALUATION,
+    nettoyer_nom_fichier,
 )
-from export import exporter_bulletin_ville, exporter_journal_rejets
-from forecasting import evaluer_modele_7_jours
-from io_loader import charger_donnees_locales, recuperer_previsions_open_meteo
-from validation import valider_et_normaliser_donnees
-from visualization import generer_tous_graphiques
-
-
-def _fmt(valeur, unite=""):
-    """Formate une valeur pour l'affichage console."""
-    if valeur is None:
-        return "N/D"
-    return f"{valeur:.2f}{unite}"
+from export import (
+    construire_csv_donnees_normalisees,
+    exporter_bulletin_ville,
+    exporter_journal_rejets,
+)
+from services import (
+    analyser_ville,
+    charger_et_valider_fichier,
+    construire_archive_zip_villes,
+    formater_valeur,
+    recuperer_previsions_api_ville,
+)
+from visualization import generer_tous_graphiques, matplotlib_disponible
 
 
 def charger_et_preparer(chemin_fichier):
-    """Exécute les étapes Saisie -> Validation et retourne le jeu structuré."""
-    lecture = charger_donnees_locales(chemin_fichier)
-    if not lecture["ok"]:
-        print(f"\n[ERREUR DE CHARGEMENT] {lecture['erreur']}")
+    """Exécute Saisie -> Validation via services.py."""
+    etat, erreur = charger_et_valider_fichier(chemin_fichier)
+    if erreur:
+        print(f"\n[ERREUR DE CHARGEMENT] {erreur}")
         return None
-
-    resultat = valider_et_normaliser_donnees(lecture["lignes"])
-    resultat["chemin_source"] = str(chemin_fichier)
-    resultat["format_source"] = lecture["format_fichier"]
-    return resultat
+    return etat
 
 
 def afficher_synthese_donnees(etat):
@@ -63,13 +60,15 @@ def afficher_synthese_donnees(etat):
         return
 
     res = etat["resume"]
-    print("\n" + "=" * 70)
+    print("\n" + "=" * 74)
     print("SYNTHÈSE DU CHARGEMENT ET DE LA VALIDATION")
-    print("=" * 70)
-    print(f"Fichier source           : {etat['chemin_source']} ({etat['format_source']})")
+    print("=" * 74)
+    print(f"Fichier source           : {etat.get('chemin_complet', etat['chemin_source'])} ({etat['format_source']})")
     print(f"Lignes lues              : {res['total_lues']}")
-    print(f"Lignes valides           : {res['total_valides']} "
-          f"({res['nb_observations_locales']} obs. locales, {res['nb_previsions_api']} prév. API)")
+    print(
+        f"Lignes valides           : {res['total_valides']} "
+        f"({res['nb_observations_locales']} obs. locales, {res['nb_previsions_api']} prév. API)"
+    )
     print(f"Lignes rejetées          : {res['total_rejetees']} (dont {res['total_doublons']} doublon(s))")
     print(f"Valeurs manquantes (None): {res['total_manquants']} (jamais remplacées par 0)")
     print(f"Villes disponibles       : {', '.join(res['villes']) if res['villes'] else 'Aucune'}")
@@ -91,8 +90,12 @@ def afficher_synthese_donnees(etat):
             print(f"  - ... ({len(etat['rejets']) - 10} autre(s) ligne(s) rejetée(s))")
 
 
-def afficher_analyse_ville(ville, evaluation, alertes_obs, alertes_prev):
-    """Affiche en console les prévisions, la table d'évaluation 7j et les alertes."""
+def afficher_analyse_ville(analyse):
+    """Affiche le profil climatique, les prévisions, la table 7j et les alertes."""
+    ville = analyse["ville"]
+    evaluation = analyse["evaluation"]
+    stats = analyse["statistiques"]
+
     print("\n" + "=" * 74)
     print(f"ANALYSE MÉTÉOROLOGIQUE — {ville.upper()}")
     print("=" * 74)
@@ -101,19 +104,28 @@ def afficher_analyse_ville(ville, evaluation, alertes_obs, alertes_prev):
         print(f"Information : {evaluation['message']}")
         return
 
+    print(
+        f"Profil ({stats['nb_jours']} j, complétude {stats['taux_completude_pct']:.1f} %) : "
+        f"Min {formater_valeur(stats['temp_min'], ' °C')} | "
+        f"Moy {formater_valeur(stats['temp_moy'], ' °C')} | "
+        f"Max {formater_valeur(stats['temp_max'], ' °C')} | "
+        f"Vent max {formater_valeur(stats['vent_max'], ' km/h')} | "
+        f"Pluie {formater_valeur(stats['pluie_totale'], ' mm')}"
+    )
+
     prev = evaluation["prevision_lendemain"]
     print(f"Dernière observation utilisée : {evaluation['derniere_date']}")
     print(f"Prévisions pour le {prev['date_cible']} :")
     print(
-        f"  • {LABEL_PERSISTANCE:<40} : {_fmt(prev['persistance']['valeur'], ' °C')} "
+        f"  • {LABEL_PERSISTANCE:<40} : {formater_valeur(prev['persistance']['valeur'], ' °C')} "
         f"({prev['persistance']['message']})"
     )
     print(
-        f"  • {LABEL_MOYENNE_MOBILE:<40} : {_fmt(prev['moyenne_mobile']['valeur'], ' °C')} "
+        f"  • {LABEL_MOYENNE_MOBILE:<40} : {formater_valeur(prev['moyenne_mobile']['valeur'], ' °C')} "
         f"({prev['moyenne_mobile']['message']})"
     )
     print(
-        f"  • {LABEL_PREVISION_API:<40} : {_fmt(prev['prevision_api']['valeur'], ' °C')} "
+        f"  • {LABEL_PREVISION_API:<40} : {formater_valeur(prev['prevision_api']['valeur'], ' °C')} "
         f"[{prev['prevision_api']['statut']}]"
     )
 
@@ -123,25 +135,25 @@ def afficher_analyse_ville(ville, evaluation, alertes_obs, alertes_prev):
     for ligne in evaluation["lignes_evaluation"]:
         print(
             f"{ligne['date']:<12} "
-            f"{_fmt(ligne['observe_c']):>8} "
-            f"{_fmt(ligne['persistance_c']):>9} "
-            f"{_fmt(ligne['moyenne_mobile_c']):>9} "
-            f"{_fmt(ligne['prevision_api_c']):>8} "
-            f"{_fmt(ligne['ae_persistance']):>9} "
-            f"{_fmt(ligne['ae_moyenne_mobile']):>9}"
+            f"{formater_valeur(ligne['observe_c']):>8} "
+            f"{formater_valeur(ligne['persistance_c']):>9} "
+            f"{formater_valeur(ligne['moyenne_mobile_c']):>9} "
+            f"{formater_valeur(ligne['prevision_api_c']):>8} "
+            f"{formater_valeur(ligne['ae_persistance']):>9} "
+            f"{formater_valeur(ligne['ae_moyenne_mobile']):>9}"
         )
     print("-" * 74)
 
     mae_p = evaluation["mae_persistance"]
     mae_m = evaluation["mae_moyenne_mobile"]
-    print(f"MAE Persistance       : {_fmt(mae_p['mae'], ' °C')} (n={mae_p['n']}) — {mae_p['message']}")
-    print(f"MAE Moyenne mobile 3j : {_fmt(mae_m['mae'], ' °C')} (n={mae_m['n']}) — {mae_m['message']}")
+    print(f"MAE Persistance       : {formater_valeur(mae_p['mae'], ' °C')} (n={mae_p['n']}) — {mae_p['message']}")
+    print(f"MAE Moyenne mobile 3j : {formater_valeur(mae_m['mae'], ' °C')} (n={mae_m['n']}) — {mae_m['message']}")
     if evaluation.get("source_api_presente"):
         mae_api = evaluation["mae_api"]
-        print(f"MAE API externe       : {_fmt(mae_api['mae'], ' °C')} (n={mae_api['n']}) — {mae_api['message']}")
+        print(f"MAE API externe       : {formater_valeur(mae_api['mae'], ' °C')} (n={mae_api['n']}) — {mae_api['message']}")
     print(f"Meilleure méthode     : {evaluation['meilleure_methode']}")
 
-    toutes_alertes = list(alertes_obs) + list(alertes_prev)
+    toutes_alertes = analyse["toutes_alertes"]
     print(f"\nAlertes déclenchées ({len(toutes_alertes)}) :")
     if toutes_alertes:
         for al in toutes_alertes:
@@ -151,49 +163,54 @@ def afficher_analyse_ville(ville, evaluation, alertes_obs, alertes_prev):
 
 
 def traiter_ville(etat, ville, seuils, exporter=False, dossier_sortie=EXPORTS_DIR):
-    """Exécute calcul, affichage et (optionnellement) graphiques + exports."""
-    obs = etat["observations_par_ville"].get(ville, [])
-    prev_api = etat["previsions_api_par_ville"].get(ville, [])
-    manquants = etat["manquants_par_ville"].get(ville, [])
-
-    evaluation = evaluer_modele_7_jours(
-        obs, nb_jours=NB_JOURS_EVALUATION, previsions_api=prev_api
-    )
-    alertes_obs = detecter_alertes(obs, seuils)
-    alertes_prev = detecter_alertes_prevision(
-        ville, evaluation.get("prevision_lendemain"), seuils
-    )
-
-    afficher_analyse_ville(ville, evaluation, alertes_obs, alertes_prev)
+    """Exécute calcul (services.py), affichage et (optionnellement) graphiques + exports."""
+    analyse = analyser_ville(etat, ville, seuils, nb_jours=NB_JOURS_EVALUATION)
+    afficher_analyse_ville(analyse)
 
     if exporter:
-        chemins_png = generer_tous_graphiques(
-            ville, evaluation, seuils=seuils, dossier_sortie=dossier_sortie
+        dossier = Path(dossier_sortie)
+        dossier.mkdir(parents=True, exist_ok=True)
+        chemins_png = (
+            generer_tous_graphiques(
+                ville, analyse["evaluation"], seuils=seuils, dossier_sortie=dossier
+            )
+            if matplotlib_disponible()
+            else {}
         )
         fichiers_export = exporter_bulletin_ville(
             ville=ville,
-            evaluation=evaluation,
-            alertes_obs=alertes_obs,
-            alertes_prev=alertes_prev,
-            manquants_ville=manquants,
+            evaluation=analyse["evaluation"],
+            alertes_obs=analyse["alertes_obs"],
+            alertes_prev=analyse["alertes_prev"],
+            manquants_ville=analyse["manquants"],
             rejets=etat["rejets"],
             source_fichier=Path(etat["chemin_source"]).name,
             seuils=seuils,
             chemins_graphiques=chemins_png,
-            dossier_sortie=dossier_sortie,
+            dossier_sortie=dossier,
         )
-        print(f"\nExports générés pour {ville} dans {dossier_sortie} :")
+        chemin_norm = dossier / f"donnees_normalisees_{nettoyer_nom_fichier(ville)}.csv"
+        chemin_norm.write_bytes(construire_csv_donnees_normalisees(analyse["observations"]))
+
+        print(f"\nExports générés pour {ville} dans {dossier} :")
         for cle, chemin in chemins_png.items():
             if chemin:
                 print(f"  [PNG - {cle}] {Path(chemin).name}")
         for cle, chemin in fichiers_export.items():
             print(f"  [{cle.upper()}] {Path(chemin).name}")
+        print(f"  [CSV NORMALISÉ] {chemin_norm.name}")
 
-    return evaluation, alertes_obs, alertes_prev
+    return analyse["evaluation"], analyse["alertes_obs"], analyse["alertes_prev"]
 
 
-def executer_demo_complete(chemin_fichier=FICHIER_DEMO_CSV, seuils=None, dossier_sortie=EXPORTS_DIR):
-    """Exécute une démonstration complète hors-ligne sur toutes les villes."""
+def executer_demo_complete(
+    chemin_fichier=FICHIER_DEMO_CSV,
+    seuils=None,
+    dossier_sortie=EXPORTS_DIR,
+    ville_cible=None,
+    creer_zip=False,
+):
+    """Exécute une démonstration complète hors-ligne (toutes les villes ou une seule)."""
     actifs = seuils if seuils is not None else copier_seuils_defaut()
     etat = charger_et_preparer(chemin_fichier)
     if etat is None:
@@ -207,8 +224,27 @@ def executer_demo_complete(chemin_fichier=FICHIER_DEMO_CSV, seuils=None, dossier
         print("\nAucune ville valide à analyser.")
         return False
 
+    if ville_cible:
+        correspondances = [v for v in villes if v.lower() == ville_cible.lower()]
+        if not correspondances:
+            print(f"\nVille '{ville_cible}' introuvable. Villes disponibles : {', '.join(villes)}")
+            return False
+        villes = correspondances
+
     for ville in villes:
         traiter_ville(etat, ville, actifs, exporter=True, dossier_sortie=dossier_sortie)
+
+    if creer_zip:
+        dossier = Path(dossier_sortie)
+        dossier.mkdir(parents=True, exist_ok=True)
+        nom_zip = (
+            f"exports_{nettoyer_nom_fichier(villes[0])}.zip"
+            if len(villes) == 1
+            else "exports_projet_meteo_22.zip"
+        )
+        chemin_zip = dossier / nom_zip
+        chemin_zip.write_bytes(construire_archive_zip_villes(etat, villes, actifs))
+        print(f"\nArchive ZIP générée : {chemin_zip}")
 
     print("\n" + "=" * 74)
     print(f"DÉMONSTRATION TERMINÉE — Tous les fichiers sont dans : {dossier_sortie}")
@@ -217,7 +253,6 @@ def executer_demo_complete(chemin_fichier=FICHIER_DEMO_CSV, seuils=None, dossier
 
 
 def _choisir_ville(etat):
-    """Invite l'utilisateur à sélectionner une ville disponible."""
     villes = etat["resume"]["villes"]
     if not villes:
         print("\nAucune ville disponible.")
@@ -239,7 +274,6 @@ def _choisir_ville(etat):
 
 
 def _modifier_seuils(seuils):
-    """Permet de modifier les seuils d'alerte à l'exécution."""
     print("\nSeuils actuels :", formater_seuils(seuils))
     champs = [
         ("temp_max", "Température maximale (°C)"),
@@ -283,17 +317,17 @@ def boucle_interactive(fichier_initial=FICHIER_DEMO_CSV):
         print("\n--- MENU PRINCIPAL ---")
         print("1. Charger un fichier local (CSV ou JSON)")
         print("2. Afficher la synthèse des données, valeurs manquantes et rejets")
-        print("3. Analyser une ville (prévisions + évaluation 7j + MAE + alertes)")
+        print("3. Analyser une ville (profil + prévisions + éval. 7j + alertes)")
         print("4. Modifier les seuils d'alerte personnalisés")
         print("5. Générer les graphiques PNG et exporter les bulletins (+ e-mail)")
         print("6. [Optionnel] Récupérer les prévisions externes via Open-Meteo")
-        print("7. Lancer la démonstration complète sur toutes les villes")
+        print("7. Lancer la démonstration complète sur toutes les villes (+ ZIP)")
         print("8. Quitter")
 
         choix = input("Votre choix (1-8) : ").strip()
 
         if choix == "1":
-            print(f"\nExemples locaux disponibles :")
+            print("\nExemples locaux disponibles :")
             print(f"  - Démo CSV     : {FICHIER_DEMO_CSV}")
             print(f"  - Démo JSON    : {FICHIER_DEMO_JSON}")
             print(f"  - Anomalies CSV: {FICHIER_ANOMALIES_CSV}")
@@ -335,20 +369,19 @@ def boucle_interactive(fichier_initial=FICHIER_DEMO_CSV):
             if not ville:
                 continue
             print(f"\nTentative de récupération Open-Meteo pour {ville} (sans clé API)...")
-            reponse = recuperer_previsions_open_meteo(ville, nb_jours=3)
-            if not reponse["ok"]:
-                print(f"[REPLI HORS-LIGNE] {reponse['erreur']}")
+            res_api = recuperer_previsions_api_ville(ville, nb_jours=3)
+            if not res_api["ok"]:
+                print(f"[REPLI HORS-LIGNE] {res_api['erreur']}")
             else:
-                validation_api = valider_et_normaliser_donnees(reponse["lignes"])
-                nouvelles_prev = validation_api["previsions_api_par_ville"].get(ville, [])
-                etat["previsions_api_par_ville"][ville] = nouvelles_prev
+                etat["previsions_api_par_ville"][ville] = res_api["previsions"]
                 print(
-                    f"Succès : {len(nouvelles_prev)} prévision(s) externe(s) ajoutée(s) "
+                    f"Succès : {len(res_api['previsions'])} prévision(s) externe(s) ajoutée(s) "
                     f"avec l'étiquette '{LABEL_PREVISION_API}'."
                 )
 
         elif choix == "7":
-            executer_demo_complete(etat["chemin_source"] if etat else FICHIER_DEMO_CSV, seuils)
+            source = etat.get("chemin_complet", FICHIER_DEMO_CSV) if etat else FICHIER_DEMO_CSV
+            executer_demo_complete(source, seuils, creer_zip=True)
 
         elif choix == "8":
             print("\nMerci d'avoir utilisé l'outil de prévision météorologique. Au revoir !")
@@ -359,19 +392,28 @@ def boucle_interactive(fichier_initial=FICHIER_DEMO_CSV):
 
 
 def analyser_arguments():
-    """Analyse les arguments optionnels de ligne de commande."""
     parseur = argparse.ArgumentParser(
         description="Projet #22 — Outil de prévision météorologique personnalisée (ENSET Mohammedia)."
     )
     parseur.add_argument(
         "--demo",
         action="store_true",
-        help="Exécute directement la démonstration complète sur toutes les villes.",
+        help="Exécute directement la démonstration complète.",
     )
     parseur.add_argument(
         "--fichier",
         default=str(FICHIER_DEMO_CSV),
         help="Chemin du fichier CSV ou JSON local à charger.",
+    )
+    parseur.add_argument(
+        "--ville",
+        default=None,
+        help="Restreint l'exécution --demo à une ville précise.",
+    )
+    parseur.add_argument(
+        "--zip",
+        action="store_true",
+        help="Génère aussi une archive ZIP dans exports/.",
     )
     return parseur.parse_args()
 
@@ -379,6 +421,8 @@ def analyser_arguments():
 if __name__ == "__main__":
     args = analyser_arguments()
     if args.demo:
-        succes = executer_demo_complete(args.fichier)
+        succes = executer_demo_complete(
+            args.fichier, ville_cible=args.ville, creer_zip=args.zip
+        )
         raise SystemExit(0 if succes else 1)
     boucle_interactive(args.fichier)

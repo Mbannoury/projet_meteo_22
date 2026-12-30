@@ -2,7 +2,7 @@
 BULLETIN MÉTÉOROLOGIQUE PERSONNALISÉ — MOHAMMEDIA
 ==========================================================================
 Ville                     : Mohammedia
-Date de génération        : 2026-12-30 14:44:13
+Date de génération        : 2026-12-30 17:26:08
 Dernière donnée utilisée  : 2026-12-30
 Source des données        : Observation locale (fichier : meteo_demo.csv) + Prévision externe — Service météo (API)
 Seuils d'alerte actifs    : Chaleur forte > 35.0 °C | Froid < 8.0 °C | Vent fort > 40.0 km/h | Pluie abondante > 20.0 mm

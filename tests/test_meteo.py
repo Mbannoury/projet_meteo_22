@@ -34,6 +34,20 @@ from forecasting import (
     prevoir_persistance,
 )
 from io_loader import charger_donnees_csv, charger_donnees_json, charger_donnees_locales
+from services import (
+    analyser_ville,
+    calculer_statistiques_ville,
+    categoriser_rejets,
+    charger_et_valider_fichier,
+    construire_archive_zip_villes,
+    construire_synthese_villes,
+    extraire_conversions_unites,
+    filtrer_alertes,
+    filtrer_rejets,
+    formater_valeur,
+    verifier_concordance_manuelle,
+)
+from export import construire_csv_donnees_normalisees
 from validation import normaliser_unite, valider_date_iso, valider_et_normaliser_donnees
 from visualization import generer_tous_graphiques
 
@@ -346,3 +360,121 @@ def test_te4_doublons_et_valeurs_hors_bornes():
     assert res["observations_par_ville"]["Casablanca"][0]["temperature_c"] == 20.0
     assert res["resume"]["total_doublons"] == 1
     assert res["resume"]["total_rejetees"] == 3
+
+
+# ---------------------------------------------------------------------------
+# COUCHE BACKEND / SERVICES (6 tests supplémentaires)
+# ---------------------------------------------------------------------------
+
+def test_ts1_statistiques_climatiques_et_formatage():
+    """T-S1 : Profil climatique descriptif (sans remplacer None par 0) et formatage."""
+    assert formater_valeur(None, " °C") == "N/D"
+    assert formater_valeur(21.5, " °C") == "21.50 °C"
+
+    obs = [
+        _obs("2026-12-01", 20.0, vent=10.0, precip=0.0, hum=60.0),
+        _obs("2026-12-02", None, vent=20.0, precip=5.0, hum=70.0),
+        _obs("2026-12-03", 24.0, vent=30.0, precip=15.0, hum=80.0),
+    ]
+    stats = calculer_statistiques_ville(obs)
+    assert stats["nb_jours"] == 3
+    assert stats["temp_min"] == 20.0
+    assert stats["temp_max"] == 24.0
+    assert stats["temp_moy"] == 22.0  # (20 + 24) / 2, pas / 3 !
+    assert stats["amplitude_temp"] == 4.0
+    assert stats["tendance_24h"] == 4.0
+    assert stats["vent_max"] == 30.0
+    assert stats["pluie_totale"] == 20.0
+    assert stats["nb_jours_pluie"] == 2
+    assert stats["humidite_moy"] == 70.0
+    assert stats["taux_completude_pct"] == round((11 / 12) * 100.0, 1)
+
+    vide = calculer_statistiques_ville([])
+    assert vide["nb_jours"] == 0 and vide["temp_moy"] is None
+
+
+def test_ts2_analyser_ville_et_synthese_multi_villes():
+    """T-S2 : Orchestration backend unifiée par ville et synthèse comparative."""
+    etat, err = charger_et_valider_fichier(FICHIER_DEMO_CSV)
+    assert err is None and etat is not None
+
+    seuils = copier_seuils_defaut()
+    analyse = analyser_ville(etat, "Mohammedia", seuils)
+    assert analyse["ville"] == "Mohammedia"
+    assert analyse["evaluation"]["statut"] == "OK"
+    assert len(analyse["manquants"]) == 2
+    assert len(analyse["conversions"]) > 0
+    assert analyse["nb_alertes_elevees"] + analyse["nb_alertes_moderees"] == len(analyse["toutes_alertes"])
+
+    synthese = construire_synthese_villes(etat, seuils)
+    assert len(synthese) == 3
+    noms = {s["ville"] for s in synthese}
+    assert noms == {"Casablanca", "Marrakech", "Mohammedia"}
+
+
+def test_ts3_categorisation_et_filtrage_rejets_alertes():
+    """T-S3 : Catégorisation / filtrage des rejets et filtrage des alertes."""
+    etat, err = charger_et_valider_fichier(FICHIER_ANOMALIES_CSV)
+    assert err is None
+    rejets = etat["rejets"]
+
+    cats = categoriser_rejets(rejets)
+    assert cats.get("Unité inconnue") == 4
+    assert cats.get("Doublon") == 1
+    assert cats.get("Date invalide") == 2
+
+    filtres_deg = filtrer_rejets(rejets, mot_cle="degX", categorie="Unité inconnue")
+    assert len(filtres_deg) == 1
+    assert filtres_deg[0]["categorie"] == "Unité inconnue"
+
+    a_obs = [{"niveau": "ÉLEVÉE", "type_alerte": "Chaleur forte"}]
+    a_prev = [{"niveau": "MODÉRÉE", "type_alerte": "Chaleur forte (prévue)"}]
+    assert len(filtrer_alertes(a_obs, a_prev, "Toutes")) == 2
+    assert len(filtrer_alertes(a_obs, a_prev, "ÉLEVÉE uniquement")) == 1
+    assert len(filtrer_alertes(a_obs, a_prev, "Prévisions J+1")) == 1
+
+
+def test_ts4_verification_manuelle_en_direct():
+    """T-S4 : Concordance exacte en direct (0.0000 °C) sur Mohammedia 7 jours."""
+    verif = verifier_concordance_manuelle(FICHIER_DEMO_CSV)
+    assert verif["ok"] is True
+    assert verif["concordance_totale"] is True
+    assert verif["ecart_max"] == 0.0
+    assert verif["mae_persistance"] == round(11.0 / 7.0, 4)
+    assert verif["mae_mm3"] == round(9.34 / 7.0, 4)
+
+
+def test_ts5_csv_normalise_et_archive_zip():
+    """T-S5 : Export CSV normalisé UTF-8 et archive ZIP multi-villes complète."""
+    import io
+    import zipfile
+
+    etat, err = charger_et_valider_fichier(FICHIER_DEMO_CSV)
+    assert err is None
+    obs_moh = etat["observations_par_ville"]["Mohammedia"]
+
+    csv_bytes = construire_csv_donnees_normalisees(obs_moh)
+    texte_csv = csv_bytes.decode("utf-8")
+    assert "temperature_c,vent_kmh,precipitation_mm,humidite_pct" in texte_csv
+    assert "Mohammedia,2026-12-30" in texte_csv
+
+    zip_bytes = construire_archive_zip_villes(
+        etat, ["Mohammedia", "Casablanca"], copier_seuils_defaut()
+    )
+    with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as zf:
+        noms = set(zf.namelist())
+    assert "mohammedia/bulletin_mohammedia.json" in noms
+    assert "mohammedia/donnees_normalisees_mohammedia.csv" in noms
+    assert "casablanca/bulletin_casablanca.md" in noms
+    assert "journal_rejets.csv" in noms
+
+
+def test_ts6_retro_compatibilite_web_ui():
+    """T-S6 : La façade web_ui.py expose bien les symboles attendus."""
+    import web_ui
+
+    assert callable(web_ui.construire_html_hero)
+    assert callable(web_ui.construire_synthese_villes)
+    assert callable(web_ui.construire_archive_zip_villes)
+    assert callable(web_ui.creer_graphique_temperatures_altair)
+    assert "hero-card" in web_ui.CSS_APPLICATION
