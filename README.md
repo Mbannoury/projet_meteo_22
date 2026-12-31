@@ -99,4 +99,4 @@ Le PDF, le TXT et le Markdown sont des bulletins lisibles. Le CSV de résultats 
 - [Mesures de performance](docs/PERFORMANCES.md)
 - [Tableau des tests](docs/TABLEAU_TESTS.md) et [script de démonstration](docs/SCRIPT_DEMO.md)
 - [Configuration et dépannage Streamlit](docs/DEPLOIEMENT_STREAMLIT.md)
-- [Exemple de bulletin](exports/bulletin_mohammedia.pdf) et [exemple de journal avec rejets](exports/anomalies/journal_rejets.csv)
+- [Exemple de bulletin](exports/examples/bulletin_mohammedia.pdf) et [exemple de journal avec rejets](exports/examples/anomalies/journal_rejets.csv)
