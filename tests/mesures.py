@@ -9,12 +9,12 @@ from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from alerts import copier_seuils_defaut
-from config import FICHIER_DEMO_CSV
-from forecasting import evaluer_modele_7_jours
-from main import executer_demo_complete
-from services import analyser_ville, charger_et_valider_octets
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from atlas_meteo.alerts import copier_seuils_defaut
+from atlas_meteo.config import FICHIER_DEMO_CSV
+from atlas_meteo.forecasting import evaluer_modele_7_jours
+from atlas_meteo.cli import executer_demo_complete
+from atlas_meteo.services import analyser_ville, charger_et_valider_octets
 
 origine = date(1996, 1, 1)
 donnees = "ville,date,temperature_c,vent_kmh,precipitation_mm,humidite_pct\n" + "".join(

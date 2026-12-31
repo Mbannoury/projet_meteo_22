@@ -3,10 +3,10 @@
 import base64
 from html import escape
 
-from forecasting import decaler
-from lecture import jour, nombre, resume_prevision
-from ui.paysage import VILLES
-from visualization import COULEURS
+from ..forecasting import decaler
+from ..lecture import jour, nombre, resume_prevision
+from .paysage import VILLES
+from ..visualization import COULEURS
 
 ICONES = {
     "atlas": "M2 14h20M3 17q2 -1 4 0t5 0t5 0t4 0M5 20q2 -1 4 0t5 0t5 0M6 13a6 6 0 0 1 12 0M12 2v2M3.5 5l1.6 1.6M20.5 5l-1.6 1.6M1 10l2 .5M23 10l-2 .5",

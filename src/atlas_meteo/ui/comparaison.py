@@ -2,13 +2,13 @@
 
 import streamlit as st
 
-from lecture import conclusion, temperature
-from services import (
+from ..lecture import conclusion, temperature
+from ..services import (
     construire_synthese_villes,
 )
-from ui import charts as graph
-from ui import components as c
-from ui.commun import chiffres, graphique, table
+from . import charts as graph
+from . import components as c
+from .commun import chiffres, graphique, table
 
 
 def comparaison(etat, a):

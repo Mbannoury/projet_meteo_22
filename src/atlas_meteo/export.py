@@ -16,15 +16,15 @@ import io
 import json
 from pathlib import Path
 
-from alerts import formater_seuils
-from config import (
+from .alerts import formater_seuils
+from .config import (
     EXPORTS_DIR,
     LABEL_MOYENNE_MOBILE,
     LABEL_PERSISTANCE,
     SEUILS_ALERTES_DEFAUT,
     nettoyer_nom_fichier,
 )
-from lecture import bilan_qualite, conclusion, jour, resume_prevision, temperature
+from .lecture import bilan_qualite, conclusion, jour, resume_prevision, temperature
 
 
 def _fmt(valeur, suffixe=""):
@@ -431,7 +431,7 @@ def exporter_bulletin_ville(
     )
     _csv_resultats(d, fichier("csv"))
     try:
-        from bulletin_pdf import generer_pdf
+        from .bulletin_pdf import generer_pdf
 
         generer_pdf(fichier("pdf"), d, sections, tableau, evaluation["serie_complete"])
     except ImportError:

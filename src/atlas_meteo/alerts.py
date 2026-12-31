@@ -7,7 +7,7 @@ depuis le menu interactif. Chaque alerte inclut une justification claire en fran
 
 from math import isfinite
 
-from config import BORNES_PHYSIQUES, SEUILS_ALERTES_DEFAUT
+from .config import BORNES_PHYSIQUES, SEUILS_ALERTES_DEFAUT
 
 
 def valider_seuils(seuils):

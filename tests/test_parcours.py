@@ -5,9 +5,9 @@ from pathlib import Path
 import requests
 from streamlit.testing.v1 import AppTest
 
-from alerts import copier_seuils_defaut
-from config import FICHIER_ANOMALIES_CSV
-from main import _modifier_seuils, executer_demo_complete
+from atlas_meteo.alerts import copier_seuils_defaut
+from atlas_meteo.config import FICHIER_ANOMALIES_CSV
+from atlas_meteo.cli import _modifier_seuils, executer_demo_complete
 
 
 def test_six_sections_sans_reseau(monkeypatch):

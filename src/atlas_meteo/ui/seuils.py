@@ -2,12 +2,12 @@
 
 import streamlit as st
 
-from alerts import copier_seuils_defaut, formater_seuils, valider_seuils
-from lecture import quantite
-from services import (
+from ..alerts import copier_seuils_defaut, formater_seuils, valider_seuils
+from ..lecture import quantite
+from ..services import (
     filtrer_alertes,
 )
-from ui import components as c
+from . import components as c
 
 
 def alertes(etat, a):

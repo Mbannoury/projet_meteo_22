@@ -1,6 +1,6 @@
 # Lancement et dépannage
 
-Les commandes Linux et Windows figurent dans [le guide principal](README.md). L’option `--server.address 127.0.0.1` réserve le serveur à l’ordinateur local. Le mode terminal laisse le choix du navigateur. Les lanceurs Atlas_Meteo.cmd et Atlas_Meteo.sh ajoutent `--ouvrir` pour ouvrir automatiquement l’adresse locale. Aucun hébergement distant n’est nécessaire.
+Les commandes Linux et Windows figurent dans [le guide principal](../README.md). L’option `--server.address 127.0.0.1` réserve le serveur à l’ordinateur local. Le mode terminal laisse le choix du navigateur. Les lanceurs Atlas_Meteo.cmd et Atlas_Meteo.sh ajoutent `--ouvrir` pour ouvrir automatiquement l’adresse locale. Aucun hébergement distant n’est nécessaire.
 
 ## Installation manuelle sous Linux
 

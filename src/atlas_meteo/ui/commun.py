@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from ui import components as c
+from . import components as c
 
 
 def chiffres(paires):

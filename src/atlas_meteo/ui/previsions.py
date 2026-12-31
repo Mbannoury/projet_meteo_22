@@ -4,17 +4,17 @@ from datetime import date
 
 import streamlit as st
 
-from config import (
+from ..config import (
     aujourd_hui,
 )
-from forecasting import decaler, filtrer_par_periode, rejouer_journee
-from lecture import jour, quantite, temperature
-from services import (
+from ..forecasting import decaler, filtrer_par_periode, rejouer_journee
+from ..lecture import jour, quantite, temperature
+from ..services import (
     recuperer_previsions_api_ville,
 )
-from ui import charts as graph
-from ui import components as c
-from ui.commun import chiffres, graphique, table
+from . import charts as graph
+from . import components as c
+from .commun import chiffres, graphique, table
 
 
 def deplacer_date(cle, pas):

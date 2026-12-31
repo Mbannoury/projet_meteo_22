@@ -13,9 +13,9 @@ Les lignes sont indépendantes. L’analyse inclut le calcul des estimations. L�
 
 ## Protocole
 
-Le script [mesures.py](tests/mesures.py) génère le même CSV en mémoire pour chaque version. Il simule 10 000 journées consécutives à Agadir, à partir du 1er janvier 1996. L’entrée est préparée avant le chronométrage. Chaque opération est exécutée une première fois pour initialiser ses dépendances, puis mesurée sept fois pour les traitements et trois fois pour l’export. Les fichiers de mesure sont dans un dossier temporaire. Les appels à Open-Meteo sont désactivés dans ces parcours.
+Le script [mesures.py](../tests/mesures.py) génère le même CSV en mémoire pour chaque version. Il simule 10 000 journées consécutives à Agadir, à partir du 1er janvier 1996. L’entrée est préparée avant le chronométrage. Chaque opération est exécutée une première fois pour initialiser ses dépendances, puis mesurée sept fois pour les traitements et trois fois pour l’export. Les fichiers de mesure sont dans un dossier temporaire. Les appels à Open-Meteo sont désactivés dans ces parcours.
 
-Le détail de chaque essai est disponible dans [mesures_v2.json](tests/mesures_v2.json) et [mesures_v3.json](tests/mesures_v3.json). Pour refaire la mesure sur l’application extraite, lancer `python tests/mesures.py` depuis le dossier du projet avec son environnement activé. Le premier nombre est la médiane en millisecondes. La liste suivante contient les durées individuelles.
+Le détail de chaque essai est disponible dans [mesures_v2.json](../tests/mesures_v2.json) et [mesures_v3.json](../tests/mesures_v3.json). Pour refaire la mesure sur l’application extraite, lancer `python tests/mesures.py` depuis le dossier du projet avec son environnement activé. Le premier nombre est la médiane en millisecondes. La liste suivante contient les durées individuelles.
 
 ## Points vérifiés
 

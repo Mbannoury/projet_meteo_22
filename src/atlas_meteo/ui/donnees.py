@@ -5,14 +5,14 @@ from html import escape
 
 import streamlit as st
 
-from config import (
+from ..config import (
     FICHIER_ANOMALIES_CSV,
     FICHIER_DEMO_CSV,
     FICHIER_DEMO_JSON,
 )
-from export import construire_csv_donnees_normalisees, construire_journal_csv
-from lecture import jour, quantite
-from services import (
+from ..export import construire_csv_donnees_normalisees, construire_journal_csv
+from ..lecture import jour, quantite
+from ..services import (
     MODELE_CSV_EXEMPLE,
     categoriser_motif_rejet,
     categoriser_rejets,
@@ -20,7 +20,7 @@ from services import (
     charger_et_valider_octets,
     filtrer_rejets,
 )
-from ui.commun import chiffres, table, telecharger
+from .commun import chiffres, table, telecharger
 
 
 def _changer(etat):

@@ -2,14 +2,14 @@
 
 import streamlit as st
 
-from config import (
+from ..config import (
     aujourd_hui,
 )
-from forecasting import decaler
-from ui import charts as graph
-from ui import components as c
-from ui.commun import graphique, ouvrir, table
-from visualization import serie_tracee
+from ..forecasting import decaler
+from . import charts as graph
+from . import components as c
+from .commun import graphique, ouvrir, table
+from ..visualization import serie_tracee
 
 PARAMETRES = {
     "Température": ("observe", "°C"),

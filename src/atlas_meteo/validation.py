@@ -9,7 +9,7 @@ des doublons) est écrite en Python standard sans bibliothèque boîte noire.
 from decimal import Decimal
 from math import isfinite
 
-from config import (
+from .config import (
     BORNES_PHYSIQUES,
     FACTEURS_PRECIPITATION_VERS_MM,
     FACTEURS_VENT_VERS_KMH,

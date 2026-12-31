@@ -15,7 +15,7 @@ except ImportError:  # pragma: no cover - dépendance fournie avec streamlit
     pd = None
     ALTAIR_DISPONIBLE = False
 
-from services import categoriser_rejets
+from ..services import categoriser_rejets
 
 COULEUR_OBSERVE = "#1f4e79"
 COULEUR_PERSISTANCE = "#078e87"
@@ -60,7 +60,7 @@ def _config_chart_propre(chart):
 
 def creer_graphique_temperatures_altair(serie, seuils=None):
     """Dates UTC pour éviter les décalages du navigateur. Les ruptures séparent les tracés."""
-    from visualization import COULEURS
+    from ..visualization import COULEURS
 
     if not serie:
         return None
@@ -82,7 +82,7 @@ def creer_graphique_temperatures_altair(serie, seuils=None):
     labels = [k for k in COULEURS if any(l["Série"] == k for l in lignes)]
     df = alt.Data(values=lignes)
     # Une même infobulle donne les valeurs du jour, y compris les courbes superposées.
-    from lecture import jour, temperature
+    from ..lecture import jour, temperature
 
     resume = {}
     for point in lignes:
@@ -260,8 +260,8 @@ def creer_graphique_mae_altair(evaluation):
 
 def indicateur(serie, champ, nom, unite, seuil=None):
     """Les coupures correspondent à de vrais jours manquants, y compris sans ligne."""
-    from forecasting import decaler
-    from lecture import jour, nombre
+    from ..forecasting import decaler
+    from ..lecture import jour, nombre
 
     valeurs, segment, precedent = [], 0, None
     for o in serie:

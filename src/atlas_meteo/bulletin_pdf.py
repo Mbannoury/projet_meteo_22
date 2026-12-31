@@ -12,7 +12,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from lecture import jour, nombre, temperature
+from .lecture import jour, nombre, temperature
 
 BLEU = "#123454"
 ACCENT = "#145caf"

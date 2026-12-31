@@ -19,7 +19,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from config import (
+from .config import (
     EXPORTS_DIR,
     SEUILS_ALERTES_DEFAUT,
     nettoyer_nom_fichier,  # Ré-exporté pour compatibilité ascendante
@@ -76,7 +76,7 @@ COULEURS = {
 
 def serie_tracee(evaluation, debut=None, fin=None):
     """Utilise les vraies dates. Insère une coupure à chaque discontinuité."""
-    from forecasting import decaler
+    from .forecasting import decaler
 
     serie = {
         o["date"]: dict(o)

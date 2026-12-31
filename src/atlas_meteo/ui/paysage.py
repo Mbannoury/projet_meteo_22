@@ -9,7 +9,7 @@ VILLES = {"casablanca", "marrakech", "mohammedia"}
 
 @lru_cache(maxsize=3)
 def _image(nom):
-    fichier = Path(__file__).resolve().parents[1] / "static" / (nom + ".webp")
+    fichier = Path(__file__).resolve().parents[3] / "static" / (nom + ".webp")
     if not fichier.is_file():
         return ""
     return "data:image/webp;base64," + base64.b64encode(fichier.read_bytes()).decode()

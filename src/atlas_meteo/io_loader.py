@@ -7,14 +7,14 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from config import (
+from .config import (
     COLONNES_OBLIGATOIRES,
     COORDONNEES_VILLES,
     OPEN_METEO_TIMEOUT_SECONDES,
     OPEN_METEO_URL,
     SOURCE_API_METEO,
 )
-from validation import normaliser_unite
+from .validation import normaliser_unite
 
 
 def _resultat_erreur(chemin_str, format_fichier, message_erreur):

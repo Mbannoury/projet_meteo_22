@@ -25,18 +25,18 @@ RACINE = Path(__file__).resolve().parent.parent
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
-from alerts import copier_seuils_defaut, detecter_alertes, detecter_alertes_prevision
-from config import FICHIER_ANOMALIES_CSV, FICHIER_DEMO_CSV, FICHIER_DEMO_JSON
-from export import construire_csv_donnees_normalisees, exporter_bulletin_ville
-from forecasting import (
+from atlas_meteo.alerts import copier_seuils_defaut, detecter_alertes, detecter_alertes_prevision
+from atlas_meteo.config import FICHIER_ANOMALIES_CSV, FICHIER_DEMO_CSV, FICHIER_DEMO_JSON
+from atlas_meteo.export import construire_csv_donnees_normalisees, exporter_bulletin_ville
+from atlas_meteo.forecasting import (
     calculer_mae,
     evaluer_modele_7_jours,
     filtrer_par_periode,
     prevoir_moyenne_mobile,
     prevoir_persistance,
 )
-from io_loader import charger_donnees_csv, charger_donnees_json, charger_donnees_locales
-from services import (
+from atlas_meteo.io_loader import charger_donnees_csv, charger_donnees_json, charger_donnees_locales
+from atlas_meteo.services import (
     analyser_ville,
     calculer_statistiques_ville,
     categoriser_rejets,
@@ -48,8 +48,8 @@ from services import (
     formater_valeur,
     verifier_concordance_manuelle,
 )
-from validation import normaliser_unite, valider_date_iso, valider_et_normaliser_donnees
-from visualization import generer_tous_graphiques
+from atlas_meteo.validation import normaliser_unite, valider_date_iso, valider_et_normaliser_donnees
+from atlas_meteo.visualization import generer_tous_graphiques
 
 
 def _obs(date_str, temp_c, ville="TestVille", vent=10.0, precip=0.0, hum=50.0):

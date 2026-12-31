@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from export import exporter_bulletin_ville
-from forecasting import evaluer_modele_7_jours, rejouer_journee
-from lecture import conclusion, resume_prevision
-from services import charger_et_valider_octets
-from ui.components import construire_html_previsions_lendemain
-from ui.paysage import paysage
+from atlas_meteo.export import exporter_bulletin_ville
+from atlas_meteo.forecasting import evaluer_modele_7_jours, rejouer_journee
+from atlas_meteo.lecture import conclusion, resume_prevision
+from atlas_meteo.services import charger_et_valider_octets
+from atlas_meteo.ui.components import construire_html_previsions_lendemain
+from atlas_meteo.ui.paysage import paysage
 
 
 def releve(jour, temp):

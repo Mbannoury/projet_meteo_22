@@ -2,7 +2,7 @@
 
 from datetime import date, timedelta
 
-from config import (
+from .config import (
     FENETRE_MOYENNE_MOBILE,
     LABEL_MOYENNE_MOBILE,
     LABEL_PERSISTANCE,
@@ -11,7 +11,7 @@ from config import (
     SOURCE_OBSERVATION_LOCALE,
     reference,
 )
-from validation import valider_date_iso
+from .validation import valider_date_iso
 
 
 def decaler(jour, delta):

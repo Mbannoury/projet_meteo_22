@@ -8,14 +8,17 @@ from random import Random
 
 from streamlit.testing.v1 import AppTest
 
-import app
-import services
-from alerts import copier_seuils_defaut
-from config import FICHIER_DEMO_CSV
-from forecasting import evaluer_modele_7_jours, prevoir_moyenne_mobile, prevoir_persistance
-from main import executer_demo_complete
-from services import charger_et_valider_octets
-from ui import charts
+from atlas_meteo import app, services
+from atlas_meteo.alerts import copier_seuils_defaut
+from atlas_meteo.config import FICHIER_DEMO_CSV
+from atlas_meteo.forecasting import (
+    evaluer_modele_7_jours,
+    prevoir_moyenne_mobile,
+    prevoir_persistance,
+)
+from atlas_meteo.cli import executer_demo_complete
+from atlas_meteo.services import charger_et_valider_octets
+from atlas_meteo.ui import charts
 
 
 def test_parcours_irregulier():

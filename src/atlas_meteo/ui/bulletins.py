@@ -4,15 +4,15 @@ from html import escape
 
 import streamlit as st
 
-from config import (
+from ..config import (
     nettoyer_nom_fichier,
 )
-from lecture import conclusion, jour, resume_prevision, temperature
-from services import (
+from ..lecture import conclusion, jour, resume_prevision, temperature
+from ..services import (
     construire_archive_zip_villes,
     exporter_analyse,
 )
-from ui.commun import chiffres, telecharger
+from .commun import chiffres, telecharger
 
 
 def editer_bulletin(a):

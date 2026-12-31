@@ -11,23 +11,23 @@ from io import BytesIO, StringIO
 import pytest
 import requests
 
-from alerts import copier_seuils_defaut, valider_seuils
-from config import FICHIER_DEMO_CSV, FICHIER_DEMO_JSON, aujourd_hui
-from export import construire_csv_donnees_normalisees
-from forecasting import (
+from atlas_meteo.alerts import copier_seuils_defaut, valider_seuils
+from atlas_meteo.config import FICHIER_DEMO_CSV, FICHIER_DEMO_JSON, aujourd_hui
+from atlas_meteo.export import construire_csv_donnees_normalisees
+from atlas_meteo.forecasting import (
     evaluer_modele_7_jours,
     prevoir_moyenne_mobile,
     prevoir_persistance,
 )
-from io_loader import CHAMPS_API
-from services import (
+from atlas_meteo.io_loader import CHAMPS_API
+from atlas_meteo.services import (
     analyser_ville,
     charger_et_valider_fichier,
     charger_et_valider_octets,
     preparer_pack_exports_ville,
     recuperer_previsions_api_ville,
 )
-from validation import valider_et_normaliser_donnees
+from atlas_meteo.validation import valider_et_normaliser_donnees
 
 
 def obs(jour, temperature, ville="Rabat"):

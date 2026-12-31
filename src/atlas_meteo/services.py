@@ -18,24 +18,24 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from alerts import detecter_alertes, detecter_alertes_prevision, valider_seuils
-from config import (
+from .alerts import detecter_alertes, detecter_alertes_prevision, valider_seuils
+from .config import (
     FICHIER_DEMO_CSV,
     NB_JOURS_EVALUATION,
     nettoyer_nom_fichier,
 )
-from export import (
+from .export import (
     construire_csv_donnees_normalisees,
     exporter_bulletin_ville,
 )
-from forecasting import admissibles, decaler, evaluer_historique, evaluer_modele_7_jours
-from io_loader import (
+from .forecasting import admissibles, decaler, evaluer_historique, evaluer_modele_7_jours
+from .io_loader import (
     charger_donnees_locales,
     lire_octets,
     recuperer_previsions_open_meteo,
 )
-from validation import valider_et_normaliser_donnees
-from visualization import generer_tous_graphiques, matplotlib_disponible
+from .validation import valider_et_normaliser_donnees
+from .visualization import generer_tous_graphiques, matplotlib_disponible
 
 # ---------------------------------------------------------------------------
 # Constantes pédagogiques partagées

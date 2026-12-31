@@ -5,9 +5,9 @@ ENSET Mohammedia · Compétences numériques et informatique
 
 Le 28 décembre à Mohammedia, le thermomètre indique 22 °C. Pour le lendemain, faut-il garder ces 22 °C ou prendre la moyenne des trois derniers jours ? Atlas Météo permet de refaire le calcul, puis de découvrir ce qui a été relevé le 29. L’exemple utilise **90 observations fictives** du 1er au 30 décembre 2026 dans trois villes.
 
-![Tableau de bord de Mohammedia avec les données fictives](apercu.png)
+![Tableau de bord de Mohammedia avec les données fictives](docs/assets/apercu.png)
 
-[Voir l’aperçu sur mobile](mobile.png) · [Consulter les mesures de performance](PERFORMANCES.md)
+[Voir l’aperçu sur mobile](docs/assets/mobile.png) · [Consulter les mesures de performance](docs/PERFORMANCES.md)
 
 ## Démarrer
 
@@ -20,7 +20,9 @@ Pour passer par le terminal, utilisez les commandes du tableau ci-dessous. Il fa
 | Windows | `py -3 lancer.py --installer` | `py -3 lancer.py` |
 | Linux | `python3 lancer.py --installer` | `python3 lancer.py` |
 
-Ouvrez [Atlas Météo sur cet ordinateur](http://127.0.0.1:8501). Gardez le terminal ouvert pendant l’utilisation. Pour arrêter le serveur, appuyez sur Ctrl+C. Le lanceur accepte aussi `--verifier` pour contrôler les dépendances et `--port 8522` si le port habituel est occupé. Les commandes manuelles restent disponibles dans le [guide de dépannage](DEPLOIEMENT_STREAMLIT.md).
+Le code Python est regroupé dans `src/atlas_meteo/` : moteur et services dans le paquet, interface Streamlit dans `ui/`. Les ressources visuelles restent dans `static/` à la racine, l’emplacement servi par Streamlit. Les lanceurs `app.py` et `main.py` restent à la racine pour conserver les commandes ci-dessous. Les données de démonstration, les tests, la documentation et les exports restent dans leurs dossiers dédiés.
+
+Ouvrez [Atlas Météo sur cet ordinateur](http://127.0.0.1:8501). Gardez le terminal ouvert pendant l’utilisation. Pour arrêter le serveur, appuyez sur Ctrl+C. Le lanceur accepte aussi `--verifier` pour contrôler les dépendances et `--port 8522` si le port habituel est occupé. Les commandes manuelles restent disponibles dans le [guide de dépannage](docs/DEPLOIEMENT_STREAMLIT.md).
 
 ## Une première enquête en une minute
 
@@ -29,7 +31,7 @@ Ouvrez [Atlas Météo sur cet ordinateur](http://127.0.0.1:8501). Gardez le term
 3. Activez **Révéler la mesure et les erreurs**. Le relevé du 29 indique 23 °C. La moyenne tombe juste ce jour-là. La persistance s’écarte de 1 °C.
 4. Passez au 30. Les deux méthodes donnent cette fois 23 °C et manquent les 25 °C observés de 2 °C. Ouvrez **Évaluation** pour examiner la semaine entière.
 
-![Calcul du 29 décembre et comparaison avec le relevé](calcul.png)
+![Calcul du 29 décembre et comparaison avec le relevé](docs/assets/calcul.png)
 
 ## Retrouver les commandes
 
@@ -92,9 +94,9 @@ Le PDF, le TXT et le Markdown sont des bulletins lisibles. Le CSV de résultats 
 
 ## Repères pour la soutenance
 
-- [Analyse de l’archive, couverture du cahier des charges et fonctions](ANALYSE.md)
-- [Résultats et limites](RESULTATS_ET_LIMITES.md) et [calcul manuel](tests/verification_manuelle.md)
-- [Mesures de performance](PERFORMANCES.md)
-- [Tableau des tests](TABLEAU_TESTS.md) et [script de démonstration](SCRIPT_DEMO.md)
-- [Configuration et dépannage Streamlit](DEPLOIEMENT_STREAMLIT.md)
+- [Analyse de l’archive, couverture du cahier des charges et fonctions](docs/ANALYSE.md)
+- [Résultats et limites](docs/RESULTATS_ET_LIMITES.md) et [calcul manuel](tests/verification_manuelle.md)
+- [Mesures de performance](docs/PERFORMANCES.md)
+- [Tableau des tests](docs/TABLEAU_TESTS.md) et [script de démonstration](docs/SCRIPT_DEMO.md)
+- [Configuration et dépannage Streamlit](docs/DEPLOIEMENT_STREAMLIT.md)
 - [Exemple de bulletin](exports/bulletin_mohammedia.pdf) et [exemple de journal avec rejets](exports/anomalies/journal_rejets.csv)

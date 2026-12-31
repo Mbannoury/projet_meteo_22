@@ -1,6 +1,6 @@
 # Tableau des tests • Projet 22
 
-Exécution du 31 décembre 2026 sous Linux, Python 3.14.11, pytest 9.2.0, Streamlit 1.56.0 et Matplotlib 3.11.2. La commande `python -m pytest -v` exécute les cinq modules de tests. **53 réussites, 0 échec, 0 test ignoré**. Le [rapport JUnit](tests/validation.xml) contient les noms complets et les durées. Les 18 premiers cas viennent de la suite initiale. Les tests de réponse API utilisent des doublures locales indépendantes du service.
+Exécution du 31 décembre 2026 sous Linux, Python 3.14.11, pytest 9.2.0, Streamlit 1.56.0 et Matplotlib 3.11.2. La commande `python -m pytest -v` exécute les cinq modules de tests. **53 réussites, 0 échec, 0 test ignoré**. Le [rapport JUnit](../tests/validation.xml) contient les noms complets et les durées. Les 18 premiers cas viennent de la suite initiale. Les tests de réponse API utilisent des doublures locales indépendantes du service.
 
 | Cas | Type | Entrée | Attendu | Obtenu | Statut |
 |---|---|---|---|---|---|
