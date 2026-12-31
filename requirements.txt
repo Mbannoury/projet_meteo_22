@@ -1,0 +1,7 @@
+streamlit==1.56.0
+altair>=5.5,<7
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+requests>=2.32,<3
+tzdata>=2025.1
+reportlab>=4.2,<5

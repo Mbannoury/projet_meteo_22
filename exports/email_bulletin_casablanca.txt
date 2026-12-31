@@ -1,0 +1,17 @@
+À : 
+Objet : Bulletin météorologique · Casablanca · 2026-12-31
+
+Bonjour,
+
+Voici le bulletin de Casablanca pour le 31 décembre 2026. Cet exemple utilise des relevés fictifs.
+
+Persistance · 21,80 °C
+Moyenne mobile · 21,07 °C
+La moyenne se situe 0,73 °C en dessous de la dernière mesure.
+
+Sur les 6 jours comparables, la persistance s’est écartée des mesures de 1,02 °C en moyenne, contre 1,17 °C pour la moyenne mobile. Ces résultats passés ne garantissent pas la précision du prochain relevé.
+
+Vous trouverez le détail des calculs et des alertes dans le PDF joint.
+
+Bonne journée,
+Équipe météo

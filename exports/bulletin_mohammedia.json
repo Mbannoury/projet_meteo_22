@@ -1,0 +1,276 @@
+{
+  "ville": "Mohammedia",
+  "titre": "Bulletin météorologique",
+  "auteur": "",
+  "note": "",
+  "date_generation": "2026-12-31T10:14:09+00:00",
+  "debut": "2026-12-01",
+  "derniere_date_utilisee": "2026-12-30",
+  "origine": "Observations fictives",
+  "source_fichier": "meteo_demo.csv",
+  "externes": [],
+  "seuils_alertes": {
+    "temp_max": 35.0,
+    "temp_min": 8.0,
+    "vent_max": 40.0,
+    "precipitation_max": 20.0
+  },
+  "valeurs_manquantes": [
+    {
+      "date": "2026-12-08",
+      "champ": "precipitation_mm"
+    },
+    {
+      "date": "2026-12-14",
+      "champ": "humidite_pct"
+    }
+  ],
+  "nombre_valeurs_manquantes": 2,
+  "nombre_lignes_rejetees_global": 0,
+  "prevision_lendemain": {
+    "date_cible": "2026-12-31",
+    "persistance": {
+      "methode": "Estimation locale — Persistance",
+      "date_cible": "2026-12-31",
+      "valeur": 25.0,
+      "date_reference": "2026-12-30",
+      "n_valides": 1,
+      "veille_manquante": false,
+      "statut": "OK",
+      "message": "Relevé du 2026-12-30."
+    },
+    "moyenne_mobile": {
+      "methode": "Estimation locale — Moyenne mobile 3j",
+      "date_cible": "2026-12-31",
+      "valeur": 23.333333333333332,
+      "dates_utilisees": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "valeurs_utilisees": [
+        22.0,
+        23.0,
+        25.0
+      ],
+      "n_valides": 3,
+      "n_manquants": 0,
+      "statut": "OK",
+      "message": "3/3 jours · 2026-12-28, 2026-12-29, 2026-12-30"
+    },
+    "prevision_api": {
+      "methode": "Prévision externe — Open-Meteo",
+      "date_cible": "2026-12-31",
+      "valeur": null,
+      "statut": "Indisponible"
+    }
+  },
+  "evaluation_7_jours": [
+    {
+      "date": "2026-12-24",
+      "observe_c": 22.0,
+      "persistance_c": 20.0,
+      "persistance_date_ref": "2026-12-23",
+      "persistance_detail": "Relevé du 2026-12-23.",
+      "moyenne_mobile_c": 20.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-21, 2026-12-22, 2026-12-23",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 2.0,
+      "commune": true,
+      "motif": "Évaluée"
+    },
+    {
+      "date": "2026-12-25",
+      "observe_c": 21.0,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-24",
+      "persistance_detail": "Relevé du 2026-12-24.",
+      "moyenne_mobile_c": 20.333333333333332,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-22, 2026-12-23, 2026-12-24",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 0.6666666666666679,
+      "commune": true,
+      "motif": "Évaluée"
+    },
+    {
+      "date": "2026-12-26",
+      "observe_c": 23.0,
+      "persistance_c": 21.0,
+      "persistance_date_ref": "2026-12-25",
+      "persistance_detail": "Relevé du 2026-12-25.",
+      "moyenne_mobile_c": 21.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-23, 2026-12-24, 2026-12-25",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 2.0,
+      "commune": true,
+      "motif": "Évaluée"
+    },
+    {
+      "date": "2026-12-27",
+      "observe_c": 24.0,
+      "persistance_c": 23.0,
+      "persistance_date_ref": "2026-12-26",
+      "persistance_detail": "Relevé du 2026-12-26.",
+      "moyenne_mobile_c": 22.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-24, 2026-12-25, 2026-12-26",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 2.0,
+      "commune": true,
+      "motif": "Évaluée"
+    },
+    {
+      "date": "2026-12-28",
+      "observe_c": 22.0,
+      "persistance_c": 24.0,
+      "persistance_date_ref": "2026-12-27",
+      "persistance_detail": "Relevé du 2026-12-27.",
+      "moyenne_mobile_c": 22.666666666666668,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-25, 2026-12-26, 2026-12-27",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 0.6666666666666679,
+      "commune": true,
+      "motif": "Évaluée"
+    },
+    {
+      "date": "2026-12-29",
+      "observe_c": 23.0,
+      "persistance_c": 22.0,
+      "persistance_date_ref": "2026-12-28",
+      "persistance_detail": "Relevé du 2026-12-28.",
+      "moyenne_mobile_c": 23.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-26, 2026-12-27, 2026-12-28",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 1.0,
+      "ae_moyenne_mobile": 0.0,
+      "commune": true,
+      "motif": "Évaluée"
+    },
+    {
+      "date": "2026-12-30",
+      "observe_c": 25.0,
+      "persistance_c": 23.0,
+      "persistance_date_ref": "2026-12-29",
+      "persistance_detail": "Relevé du 2026-12-29.",
+      "moyenne_mobile_c": 23.0,
+      "mm_n_valides": 3,
+      "mm_n_manquants": 0,
+      "mm_dates_utilisees": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "mm_detail": "3/3 jours · 2026-12-27, 2026-12-28, 2026-12-29",
+      "prevision_api_c": null,
+      "ae_api": null,
+      "ae_persistance": 2.0,
+      "ae_moyenne_mobile": 2.0,
+      "commune": true,
+      "motif": "Évaluée"
+    }
+  ],
+  "lecture": {
+    "prevision": "La moyenne se situe 1,67 °C en dessous de la dernière mesure.",
+    "evaluation": "Sur les 7 jours comparables, la moyenne mobile s’est écartée des mesures de 1,33 °C en moyenne, contre 1,57 °C pour la persistance."
+  },
+  "mae": {
+    "persistance": {
+      "mae": 1.5714285714285714,
+      "n": 7,
+      "message": "OK"
+    },
+    "moyenne_mobile_3j": {
+      "mae": 1.3333333333333337,
+      "n": 7,
+      "message": "OK"
+    },
+    "meilleure_methode": "Estimation locale — Moyenne mobile 3j"
+  },
+  "alertes_observations": [
+    {
+      "ville": "Mohammedia",
+      "date": "2026-12-12",
+      "type_alerte": "Vent fort",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Vent",
+      "valeur": 43.99946496,
+      "unite": "km/h",
+      "seuil": 40.0,
+      "source": "Observation locale (fictive)",
+      "justification": "Vitesse du vent de 44.00 km/h supérieure au seuil configuré de 40.0 km/h (+4.00 km/h).",
+      "nature": "Observée"
+    },
+    {
+      "ville": "Mohammedia",
+      "date": "2026-12-12",
+      "type_alerte": "Pluie abondante",
+      "niveau": "MODÉRÉE",
+      "indicateur": "Précipitation",
+      "valeur": 24.5,
+      "unite": "mm",
+      "seuil": 20.0,
+      "source": "Observation locale (fictive)",
+      "justification": "Cumul de précipitations de 24.50 mm supérieur au seuil configuré de 20.0 mm (+4.50 mm).",
+      "nature": "Observée"
+    }
+  ],
+  "alertes_previsions": [],
+  "limites": "Les méthodes utilisent uniquement les températures passées. La MAE porte sur les jours communs de la période évaluée et ne garantit pas la précision future. Les alertes sont personnalisées et non officielles.",
+  "graphiques": {
+    "temperatures": "graphique_temperatures_mohammedia.png",
+    "evaluation": "graphique_evaluation_mohammedia.png",
+    "indicateurs": "graphique_indicateurs_mohammedia.png"
+  }
+}

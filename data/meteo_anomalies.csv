@@ -1,0 +1,17 @@
+ville,date,temperature,unite_temperature,vent,unite_vent,precipitation,unite_precipitation,humidite,unite_humidite,source,nature
+Mohammedia,2026-12-01,20.5,°C,15,km/h,0,mm,70,%,observation_locale,fictive
+Mohammedia,2026-12-02,71.6,°F,5.0,m/s,0.5,cm,68,%,observation_locale,fictive
+Mohammedia,2026-12-01,25.0,°C,10,km/h,0,mm,65,%,observation_locale,fictive
+Casablanca,2026-12-03,22.0,degX,12,km/h,0,mm,60,%,observation_locale,fictive
+Casablanca,2026-12-04,21.0,°C,10,bar,0,mm,65,%,observation_locale,fictive
+Marrakech,2026-12-05,24.0,°C,14,km/h,5,litre,40,%,observation_locale,fictive
+Marrakech,2026-12-06,23.0,°C,14,km/h,0,mm,55,ratio,observation_locale,fictive
+Mohammedia,2026-02-30,19.0,°C,15,km/h,0,mm,70,%,observation_locale,fictive
+Mohammedia,15/12/2026,19.0,°C,15,km/h,0,mm,70,%,observation_locale,fictive
+Casablanca,2026-12-07,vingt-deux,°C,15,km/h,0,mm,70,%,observation_locale,fictive
+Casablanca,2026-12-08,20.0,°C,15,km/h,0,mm,125,%,observation_locale,fictive
+Marrakech,2026-12-09,25.0,°C,12,km/h,-4.5,mm,35,%,observation_locale,fictive
+Marrakech,2026-12-10,24.0,,12,km/h,0,mm,35,%,observation_locale,fictive
+,2026-12-11,22.0,°C,10,km/h,0,mm,50,%,observation_locale,fictive
+Mohammedia,2026-12-12,21.0,°C,10,km/h,0,mm,60,%,capteur_inconnu,fictive
+Mohammedia,2026-12-13,,°C,18,km/h,,mm,72,%,observation_locale,fictive

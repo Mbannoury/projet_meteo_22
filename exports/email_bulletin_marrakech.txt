@@ -1,0 +1,17 @@
+À : 
+Objet : Bulletin météorologique · Marrakech · 2026-12-31
+
+Bonjour,
+
+Voici le bulletin de Marrakech pour le 31 décembre 2026. Cet exemple utilise des relevés fictifs.
+
+Persistance · 24,00 °C
+Moyenne mobile · 22,17 °C
+La moyenne se situe 1,83 °C en dessous de la dernière mesure.
+
+Sur les 7 jours comparables, la persistance s’est écartée des mesures de 2,00 °C en moyenne, contre 2,33 °C pour la moyenne mobile. Ces résultats passés ne garantissent pas la précision du prochain relevé.
+
+Vous trouverez le détail des calculs et des alertes dans le PDF joint.
+
+Bonne journée,
+Équipe météo

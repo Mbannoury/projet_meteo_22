@@ -1,0 +1,17 @@
+À : 
+Objet : Bulletin météorologique · Mohammedia · 2026-12-31
+
+Bonjour,
+
+Voici le bulletin de Mohammedia pour le 31 décembre 2026. Cet exemple utilise des relevés fictifs.
+
+Persistance · 25,00 °C
+Moyenne mobile · 23,33 °C
+La moyenne se situe 1,67 °C en dessous de la dernière mesure.
+
+Sur les 7 jours comparables, la moyenne mobile s’est écartée des mesures de 1,33 °C en moyenne, contre 1,57 °C pour la persistance. Ces résultats passés ne garantissent pas la précision du prochain relevé.
+
+Vous trouverez le détail des calculs et des alertes dans le PDF joint.
+
+Bonne journée,
+Équipe météo
